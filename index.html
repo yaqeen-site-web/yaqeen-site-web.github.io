@@ -3,7 +3,7 @@
 <title>Yaqeen | Wholesale</title>
 <meta name="description" content="Yaqeen: wholesale products with clear prices, bank transfer payment and online orders by WhatsApp.">
 <meta name="robots" content="index,follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src https://formsubmit.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://yaqeen-site-web.github.io/">
 <meta property="og:title" content="Yaqeen"><meta property="og:type" content="website"><meta property="og:url" content="https://yaqeen-site-web.github.io/">
@@ -106,6 +106,7 @@ h2{font-weight:400;font-size:clamp(26px,3.6vw,40px);letter-spacing:.2em;text-tra
 <script>
 // ===== EDIT HERE: contact, bank, products =====
 var WHATSAPP = "201273474911";          // WhatsApp number (international format, no +)
+var ORDER_EMAIL = "yaqeen.orders@outlook.com";   // every order is also emailed here
 var CURRENCY = "EGP";
 var BANK = {bank:"__", holder:"__", account:"__", iban:"__"};   // "__" = not added yet
 var CATEGORIES = [{id:"all",ar:"الكل",en:"All"},{id:"c1",ar:"قسم 1",en:"Category 1"},{id:"c2",ar:"قسم 2",en:"Category 2"}];
@@ -141,7 +142,8 @@ function build(){var t=T[lang],L=[],tot=0;PRODUCTS.forEach(function(p){var q=qty
 document.addEventListener("input",function(e){var q=e.target.getAttribute&&e.target.getAttribute("data-q");if(q){qty[q]=Math.max(0,parseInt(e.target.value||"0",10)||0);summary()}});
 document.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c){cat=c;render()}});
 
-$("send").addEventListener("click",function(e){e.preventDefault();var m=build();if(!m){alert(T[lang].none);return}window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m),"_blank","noopener")});
+$("send").addEventListener("click",function(e){e.preventDefault();var m=build();if(!m){alert(T[lang].none);return}window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m),"_blank","noopener");
+ try{var g=function(i){return $(i).value.trim()};fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:"New Yaqeen order",_captcha:"false",_template:"table",name:g("name"),phone:g("phone"),address:g("addr"),notes:g("notes"),order:m}),keepalive:true}).catch(function(){})}catch(x){}});
 render();
 </script>
 <script>
