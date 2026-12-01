@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaqeen Trading | Wholesale</title>
+<meta name="description" content="Yaqeen Trading: wholesale products, prices, bank transfer payment and online order requests.">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#13322b;background:#f7f5ef;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 8vw;flex-wrap:wrap;gap:8px}
+.logo{font-size:24px;font-weight:700;letter-spacing:1px;color:#0b5d4b}
+nav a{margin-left:20px;color:#13322b;text-decoration:none}
+.hero{padding:10vh 8vw;background:linear-gradient(135deg,#0b5d4b,#13806a);color:#fff}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 16px}.hero p{max-width:600px;font-size:20px;opacity:.92}
+.btn{display:inline-block;margin-top:20px;padding:14px 28px;background:#fff;color:#0b5d4b;border:0;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
+.btn.dark{background:#0b5d4b;color:#fff}
+section{padding:7vh 8vw}h2{margin-top:0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e6e2d6}th{background:#e9efe9}
+td input{width:90px;padding:8px;border:1px solid #bbb;border-radius:6px}
+.card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 8px #0001;max-width:640px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;font:inherit}
+.note{color:#6a6a5a;font-size:14px}
+footer{padding:28px 8vw;background:#13322b;color:#cfe}
+</style></head><body>
+<header><div class="logo">YAQEEN TRADING</div><nav><a href="#products">Products</a><a href="#payment">Payment</a><a href="#order">Order</a></nav></header>
+<div class="hero"><h1>Wholesale supply you can count on.</h1><p>Yaqeen Trading sells wholesale. See our products and prices, then send your order online.</p><a class="btn" href="#order">Place an order</a></div>
+
+<section id="products"><h2>Products and wholesale prices</h2>
+<p class="note">Sample rows. Replace them in the PRODUCTS list at the top of the script at the bottom of this file.</p>
+<table><thead><tr><th>Product</th><th>Unit</th><th>Min. order</th><th>Price per unit</th><th>Qty</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<section id="payment"><h2>Payment by bank transfer</h2>
+<div class="card" id="bank"></div></section>
+
+<section id="order"><h2>Send an order</h2>
+<form class="card" id="orderForm">
+<label for="name">Company or customer name</label><input type="text" id="name" required>
+<label for="phone">Phone</label><input type="tel" id="phone" required>
+<label for="mail">Email</label><input type="email" id="mail">
+<label for="addr">Delivery address</label><textarea id="addr" rows="2" required></textarea>
+<label for="notes">Notes</label><textarea id="notes" rows="2"></textarea>
+<p class="note">Enter quantities in the product table above. The order opens in your email app, addressed to our orders mailbox. Please attach your bank transfer receipt.</p>
+<button type="submit" class="btn dark">Send order</button>
+</form></section>
+<footer>&copy; 2026 Yaqeen Trading</footer>
+
+<script>
+// ===== EDIT HERE =====
+var ORDER_EMAIL = "orders@example.com";           // business email that receives orders (not set yet)
+var CURRENCY = "EGP";
+var PRODUCTS = [                                  // sample slots
+  {name:"Product 1 (sample)", unit:"carton", min:10, price:0},
+  {name:"Product 2 (sample)", unit:"kg",     min:50, price:0},
+  {name:"Product 3 (sample)", unit:"piece",  min:100,price:0}
+];
+var BANK = {bank:"Bank name (to be added)", holder:"Account holder (to be added)", account:"Account number (to be added)", iban:"IBAN (to be added)"};
+// =====================
+var tb=document.getElementById("rows");
+PRODUCTS.forEach(function(p,i){var tr=document.createElement("tr");
+ tr.innerHTML="<td>"+p.name+"</td><td>"+p.unit+"</td><td>"+p.min+"</td><td>"+(p.price>0?p.price+" "+CURRENCY:"Price to be added")+"</td><td><input type='number' min='0' id='q"+i+"'></td>";tb.appendChild(tr);});
+document.getElementById("bank").innerHTML="<p><b>Bank:</b> "+BANK.bank+"</p><p><b>Account holder:</b> "+BANK.holder+"</p><p><b>Account number:</b> "+BANK.account+"</p><p><b>IBAN:</b> "+BANK.iban+"</p><p class='note'>Transfer the order total, then attach the receipt to your order email.</p>";
+document.getElementById("orderForm").addEventListener("submit",function(e){e.preventDefault();
+ var lines=[],total=0;PRODUCTS.forEach(function(p,i){var q=parseInt(document.getElementById("q"+i).value||"0",10);if(q>0){lines.push(p.name+" x "+q+" "+p.unit+(p.price>0?" @ "+p.price+" "+CURRENCY:""));total+=q*p.price;}});
+ if(!lines.length){alert("Please enter a quantity for at least one product.");return;}
+ var g=function(id){return document.getElementById(id).value};
+ var body="Customer: "+g("name")+"\nPhone: "+g("phone")+"\nEmail: "+g("mail")+"\nAddress: "+g("addr")+"\n\nItems:\n"+lines.join("\n")+(total>0?"\n\nTotal: "+total+" "+CURRENCY:"")+"\n\nNotes: "+g("notes");
+ location.href="mailto:"+ORDER_EMAIL+"?subject="+encodeURIComponent("New order from "+g("name"))+"&body="+encodeURIComponent(body);});
+</script></body></html>
