@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yaqeen-site-web.github.io/sitemap.xml
