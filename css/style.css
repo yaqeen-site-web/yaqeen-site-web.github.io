@@ -180,3 +180,4 @@ header .own-h{position:absolute;left:50%;top:70px;transform:translateX(-50%);mar
 @media(max-width:700px){header .own-h{top:70px}}
 @media(min-width:701px){header .own-h{position:static;transform:none;align-self:center;margin:0 4px 0 10px}}
 @media(max-width:700px){header .own-h{position:static;transform:none;top:auto;width:64px;white-space:normal;font-size:8px;line-height:1.25;letter-spacing:.02em;margin:0 0 0 2px;align-self:center}}
+@media(max-width:700px){header .hr{gap:7px!important}header .own-h{width:56px;font-size:7.5px;margin:0}}
