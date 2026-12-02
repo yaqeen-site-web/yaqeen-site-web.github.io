@@ -185,3 +185,16 @@ header .own-h{position:absolute;left:50%;top:70px;transform:translateX(-50%);mar
 .hero{padding-top:140px!important}@media(max-width:700px){.hero{padding-top:150px!important}}
 @media(max-width:1100px){.hr nav{display:none!important}header .hr{gap:14px!important}}
 .hero h1[data-i=h1]{display:none!important}
+.gband{position:relative;width:min(560px,92vw);height:84px;margin:-8px auto 6px;direction:ltr;pointer-events:none}
+.gband svg.line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gband .wire{fill:none;stroke:#d9b45f;stroke-width:1;stroke-dasharray:3 7;opacity:.45;animation:gflow 6s linear infinite}
+@keyframes gflow{to{stroke-dashoffset:-100}}
+.gband .gi{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;display:grid;place-items:center;border:1px solid #d9b45f55;border-radius:50%;background:radial-gradient(circle,#d9b45f1f,#0a0f1c00 70%);animation:gfloat 4s ease-in-out infinite}
+.gband .gi svg{width:18px;height:18px;fill:none;stroke:#e9c46a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #d9b45f88)}
+@keyframes gfloat{0%,100%{transform:translateY(10px);opacity:.75}50%{transform:translateY(-10px);opacity:1}}
+.gband .gi::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #f3d98a;opacity:0;animation:gpulse 4s ease-in-out infinite}
+@keyframes gpulse{50%{opacity:.55;transform:scale(1.18)}}
+.gband .sp{position:absolute;width:3px;height:3px;border-radius:50%;background:#f3d98a;box-shadow:0 0 6px #f3d98a;opacity:0;animation:gsp 3s ease-in-out infinite}
+@keyframes gsp{50%{opacity:.9;transform:translateY(-14px)}}
+@media(max-width:700px){.gband{height:72px}.gband .gi{width:30px;height:30px;margin:-15px 0 0 -15px}.gband .gi svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.gband *{animation:none!important}}
