@@ -173,3 +173,4 @@ body.lock{overflow:hidden}
 .qrm a{color:#0b1020;font-size:14px;text-decoration:underline}
 .qrx{position:absolute;top:-14px;left:-14px;width:30px;height:30px;border-radius:50%;border:1px solid #d9b45f;background:#0b1020;color:#e9c46a;font-size:18px;line-height:1;cursor:pointer}
 .qrb{width:40px;height:40px;padding:0}@media(max-width:700px){.own-h{font-size:10px}.qrb{width:36px;height:36px}}
+.own-h{color:transparent!important;-webkit-text-fill-color:transparent;font-weight:600;letter-spacing:.06em;background:linear-gradient(105deg,#8a6a1f 0%,#c99a3a 18%,#f6dd96 32%,#ffffff 42%,#fff3c4 48%,#e0b650 60%,#8a6a1f 78%,#c99a3a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shm 3.6s ease-in-out infinite;text-align:center}
