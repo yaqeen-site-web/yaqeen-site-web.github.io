@@ -145,7 +145,7 @@ body.lock{overflow:hidden}
 .brands:hover .bt{animation-play-state:paused}
 .bl{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border-radius:999px;background:#f4f0e6;flex:none;box-shadow:0 0 0 1px #ffffff22,0 4px 14px #00000055;transition:transform .25s,box-shadow .25s}
 .bl:hover{transform:scale(1.08);box-shadow:0 0 0 1px #e9c46a,0 0 16px #e9c46a88}
-.bl svg{height:24px;fill:currentColor;display:block}
+.bl svg{height:22px;max-width:96px;fill:currentColor;display:block}
 .bl svg .k{fill:#fff}
 @keyframes btr{to{transform:translateX(-50%)}}
 @media(max-width:700px){.bt{gap:32px}.bl svg{height:19px}.bl{height:34px;padding:0 12px}}
@@ -269,4 +269,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sp.classLis
 sp.addEventListener('click',function(e){if(e.target.closest('a'))op(false)});
 })();
 </script>
-<script>(function(){var t=document.querySelector(".bt");if(!t)return;var h=t.innerHTML;t.insertAdjacentHTML("beforeend",h);t.querySelectorAll(".bl").forEach(function(e,i,a){if(i>=a.length/2)e.setAttribute("aria-hidden","true")})})();</script></body></html>
+<script>(function(){var t=document.querySelector(".bt");if(!t)return;t.querySelectorAll(".bl svg").forEach(function(v){try{var b=v.getBBox();if(b.width>0&&b.height>0){v.setAttribute("viewBox",(b.x-.5)+" "+(b.y-.5)+" "+(b.width+1)+" "+(b.height+1));v.style.width="auto"}}catch(e){}});var h=t.innerHTML;t.insertAdjacentHTML("beforeend",h);t.querySelectorAll(".bl").forEach(function(e,i,a){if(i>=a.length/2)e.setAttribute("aria-hidden","true")})})();</script></body></html>
