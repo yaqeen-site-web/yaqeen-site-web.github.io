@@ -198,3 +198,11 @@ header .own-h{position:absolute;left:50%;top:70px;transform:translateX(-50%);mar
 @keyframes gsp{50%{opacity:.9;transform:translateY(-14px)}}
 @media(max-width:700px){.gband{height:72px}.gband .gi{width:30px;height:30px;margin:-15px 0 0 -15px}.gband .gi svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.gband *{animation:none!important}}
+
+.gband{width:min(780px,94vw);height:100px;margin:-6px auto 4px}
+.gband .gi{width:46px;height:46px;margin:-23px 0 0 -23px}
+.gband .gi svg{width:25px;height:25px}
+.gband .w2{opacity:.28;animation-duration:9s}
+@keyframes gfloat{0%,100%{transform:translateY(14px) rotate(-4deg);opacity:.8}50%{transform:translateY(-14px) rotate(4deg);opacity:1}}
+.gband .gi:nth-child(even){animation-duration:5s}
+@media(max-width:700px){.gband{width:96vw;height:84px}.gband .gi{width:32px;height:32px;margin:-16px 0 0 -16px}.gband .gi svg{width:18px;height:18px}}
