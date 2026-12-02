@@ -212,3 +212,4 @@ header .own-h{position:absolute;left:50%;top:70px;transform:translateX(-50%);mar
 .gband .gi svg{width:23px;height:23px}
 @keyframes gfloat{0%,100%{transform:translateY(7px) rotate(-4deg);opacity:.8}50%{transform:translateY(-7px) rotate(4deg);opacity:1}}
 @media(max-width:700px){.gband{width:98vw;height:100px}.gband .gi{width:32px;height:32px;margin:-16px 0 0 -16px}.gband .gi svg{width:18px;height:18px}}
+@media(max-width:700px){.gband{width:92vw}}
