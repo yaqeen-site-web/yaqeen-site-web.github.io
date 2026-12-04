@@ -18,6 +18,14 @@
   var stored=null;
   try{stored=localStorage.getItem(KEY)}catch(e){}
   if(stored==='en'){apply('en')}else{paint()}
+  function hh(){
+    var h=document.querySelector('header');
+    if(h)document.documentElement.style.setProperty('--hh',Math.round(h.getBoundingClientRect().height)+'px');
+  }
+  hh();
+  window.addEventListener('load',hh);
+  window.addEventListener('resize',hh);
+  window.addEventListener('orientationchange',hh);
   var btn=document.getElementById('lng');
   if(btn)btn.addEventListener('click',function(e){
     e.preventDefault();
