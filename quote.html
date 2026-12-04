@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض سعر | Yaqeen</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080c16">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23080c16'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d9b45f'>Y</text></svg>">
+<link rel="stylesheet" href="css/style.v2.css">
+<link rel="stylesheet" href="v3.css">
+</head>
+<body class="ck">
+<div class="cktop">
+  <a class="cklogo" href="index.html">Yaqeen</a>
+  <div class="cktopr"><span class="qbadge">أداة داخلية</span><a class="ckback" href="index.html">رجوع للمتجر</a></div>
+</div>
+
+<main class="ckwrap qwrap">
+  <h1 class="ckh1">عرض سعر للعميل</h1>
+  <p class="note qintro">الصفحة دي لأصحاب الشركة بس: مفيش عليها أي أسعار، ومش مربوطة بالمينيو ولا بتظهر في جوجل. الأسعار اللي بتكتبها هنا بتتحفظ في المتصفح بتاعك بس ومش بتتبعت للسيرفر.</p>
+
+  <div class="card ckcard qcard">
+    <h2><b class="qn">1</b> طلب العميل</h2>
+    <p class="note">الصق نص الطلب اللي وصلك على واتساب أو الإيميل، واضغط «تحليل الطلب».</p>
+    <textarea id="paste" rows="6" placeholder="طلب جديد — YQ-261204-7063 ..."></textarea>
+    <div class="qacts"><button type="button" class="btn2" id="parse">تحليل الطلب</button><button type="button" class="btn2" id="demo">تجربة بنص وهمي</button></div>
+    <p class="note" id="pmsg"></p>
+  </div>
+
+  <div class="card ckcard qcard">
+    <h2><b class="qn">2</b> بيانات العميل</h2>
+    <div class="qtwo">
+      <div><label for="cname">اسم العميل</label><input type="text" id="cname" maxlength="80"></div>
+      <div><label for="cphone">رقم الواتساب</label><input type="tel" id="cphone" maxlength="20" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div><label for="cmail">إيميل العميل (اختياري)</label><input type="email" id="cmail" maxlength="120" dir="ltr"></div>
+    </div>
+  </div>
+
+  <div class="card ckcard qcard">
+    <h2><b class="qn">3</b> الأصناف والأسعار</h2>
+    <div class="qadd">
+      <input type="text" id="q" list="plist" placeholder="ابحث باسم المنتج لإضافته" autocomplete="off">
+      <datalist id="plist"></datalist>
+      <button type="button" class="btn2" id="add">إضافة صنف</button>
+      <button type="button" class="btn2" id="allpriced">أضف كل الأصناف المسعّرة</button>
+    </div>
+    <div class="qtabwrap">
+      <table class="qtab"><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="qtotal" id="tot"></p>
+    <div class="qacts">
+      <button type="button" class="btn2" id="savep">احفظ الأسعار على الجهاز</button>
+      <button type="button" class="btn2" id="clearp">مسح الأسعار المحفوظة</button>
+      <button type="button" class="btn2" id="clearl">مسح الأصناف</button>
+    </div>
+    <p class="note" id="saved"></p>
+  </div>
+
+  <div class="card ckcard qcard">
+    <h2><b class="qn">4</b> نص العرض</h2>
+    <pre id="prev" class="okmsg"></pre>
+    <div class="qacts">
+      <a class="btn wa" id="wa" target="_blank" rel="noopener" href="#">إرسال على واتساب</a>
+      <a class="btn2" id="mail" href="#">إرسال على الإيميل</a>
+      <button type="button" class="btn2" id="copy">نسخ النص</button>
+      <button type="button" class="btn2" id="print">طباعة / حفظ PDF</button>
+    </div>
+    <p class="note">زر الواتساب بيفتح محادثة العميل والرسالة جاهزة، وأنت اللي بتضغط إرسال.</p>
+  </div>
+</main>
+
+<script>var SPIMG={};</script>
+<script defer src="js/config.v2.js"></script>
+<script defer src="quote.v3.js"></script>
+</body></html>
