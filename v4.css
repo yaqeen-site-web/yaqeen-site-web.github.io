@@ -18,3 +18,12 @@ body.zlock{overflow:hidden}
 body.zlock .wafloat,body.zlock .progress,body.zlock .cur{opacity:0!important;pointer-events:none!important}
 .lng{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:32px;padding:0 10px;margin-inline-start:8px;border:1px solid #d9b45f66;border-radius:999px;background:#0b102055;color:#e9c46a;font:700 12px/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
 .lng:hover,.lng:focus-visible{background:#d9b45f22;outline:none}
+/* product ticker under the brands strip */
+.pstrip{overflow:hidden;background:#070b14;border-block:1px solid #d9b45f22;padding:14px 0}
+html[lang=ar] .pstrip{direction:ltr}
+.ptrack{display:inline-flex;align-items:center;animation:pmq 52s linear infinite;will-change:transform}
+.pi{flex:0 0 auto;width:112px;height:112px;margin-inline-end:18px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pi img{width:88%;height:88%;object-fit:contain;display:block}
+@keyframes pmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){.pstrip:hover .ptrack{animation-play-state:paused}}
+@media (prefers-reduced-motion: reduce){.ptrack{animation:none}.pstrip{overflow-x:auto}}
