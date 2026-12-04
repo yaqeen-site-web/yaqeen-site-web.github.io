@@ -14,37 +14,17 @@ function render(){var t=T[lang];document.documentElement.lang=lang;document.docu
   var im=p.img?"<img src='"+esc(p.img)+"' alt='"+esc(p[lang])+"' loading='lazy' referrerpolicy='no-referrer'>":"<span>"+esc(p[lang])+"</span>";
   var pr=p.price>0?(p.old>p.price?"<div class='old'>"+p.old+" "+CURRENCY+"</div>":"")+"<div class='price'>"+p.price+" "+CURRENCY+"</div>":"<div class='price'>"+t.soon+"</div>";
   var st=p.rating>0?"<div class='stars'>"+stars(p.rating)+" ("+p.count+" "+t.reviews+")</div>":"";
-  return "<div class='p'><div class='img'>"+im+"<div class='tools'><button type='button' data-wish='"+p.id+"' aria-label='wishlist'>"+ic("heart")+"</button><button type='button' data-cmp='"+p.id+"' aria-label='compare'>"+ic("cmp")+"</button></div>"+(p.sample?"<span class='smp'>"+XX().sample+"</span>":"")+"</div><div class='b'><b>"+esc(p[lang])+"</b>"+st+(p.desc&&p.desc[lang]?"<div class='desc'>"+esc(p.desc[lang])+"</div>":"")+"<div class='min'>"+t.min+": "+p.min+" "+esc(un(p,p.min))+"</div><div class='qty'><span>"+t.qty+"</span><input type='number' min='0' data-q='"+p.id+"' value='"+(qty[p.id]||"")+"'></div><div class='acts'><button type='button' class='addc' data-add='"+p.id+"'>"+XX().add+"</button><a class='quote' target='_blank' rel='noopener' href='https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t.qmsg+p[lang]+"\n("+(lang=="ar"?"شركة يقين":"Yaqeen")+")")+"'>"+t.quote+"</a></div></div></div>"}).join("");
+  return "<div class='p"+(p.cat!=="c7"&&p.img?" mv":"")+"'><div class='img'>"+im+"<div class='tools'><button type='button' data-wish='"+p.id+"' aria-label='wishlist'>"+ic("heart")+"</button><button type='button' data-cmp='"+p.id+"' aria-label='compare'>"+ic("cmp")+"</button></div>"+(p.sample?"<span class='smp'>"+XX().sample+"</span>":"")+"</div><div class='b'><b>"+esc(p[lang])+"</b>"+st+(p.desc&&p.desc[lang]?"<div class='desc'>"+esc(p.desc[lang])+"</div>":"")+"<div class='min'>"+t.min+": "+p.min+" "+esc(un(p,p.min))+"</div><div class='qty'><span>"+t.qty+"</span><input type='number' min='0' data-q='"+p.id+"' value='"+(qty[p.id]||"")+"'></div><div class='acts'><button type='button' class='addc' data-add='"+p.id+"'>"+XX().add+"</button><a class='quote' target='_blank' rel='noopener' href='https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t.qmsg+p[lang]+"\n("+(lang=="ar"?"شركة يقين":"Yaqeen")+")")+"'>"+t.quote+"</a></div></div></div>"}).join("");
   return "<div class='cblock' id='cat-"+c.id+"'><h3><em>"+(ci+1)+"</em>"+esc(c[lang])+"</h3>"+(items?"<div class='grid'>"+items+"</div>":"<p class='note empty'>"+t.emptyCat+"</p>")+"</div>"}).join("");
  $("spl").innerHTML=menuHTML();
  var f=function(v){return v=="__"?t.tbd:esc(v)};
  $("bank").innerHTML="<p><b>"+t.bankName+":</b> "+f(BANK.bank)+"</p><p><b>"+t.holder+":</b> "+f(BANK.holder)+"</p><p><b>"+t.account+":</b> "+f(BANK.account)+"</p><p><b>"+t.iban+":</b> "+f(BANK.iban)+"</p><p class='note'>"+t.payNote+"</p>";
  $("fwa").href="https://wa.me/"+WHATSAPP;$("hwa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t.hmsg);$("wafloat").href="https://wa.me/"+WHATSAPP;summary();uiUpdate()}
-function summary(){var n=0;for(var k in qty)if(qty[k]>0)n++;$("summary").textContent=T[lang].sel+" "+n}
-function build(){var t=T[lang],L=[],tot=0;PRODUCTS.forEach(function(p){var q=qty[p.id]||0;if(q>0){L.push("- "+p[lang]+" × "+q+" "+un(p,q)+(p.price>0?" @ "+p.price+" "+CURRENCY:""));tot+=q*p.price}});
- if(!L.length)return null;var g=function(i){return $(i).value.trim()};
- return t.cust+": "+g("name")+"\n"+t.ph+": "+g("phone")+"\n"+t.ad+": "+g("addr")+"\n\n"+t.items+"\n"+L.join("\n")+(tot>0?"\n\n"+t.tot+": "+tot+" "+CURRENCY:"")+(g("notes")?"\n\n"+t.nt+": "+g("notes"):"")}
+function summary(){var n=0;for(var k in qty)if(qty[k]>0)n++;var e=$("summary");if(e)e.textContent=T[lang].sel+" "+n}
 document.addEventListener("input",function(e){var q=e.target.getAttribute&&e.target.getAttribute("data-q");if(q){qty[q]=Math.max(0,parseInt(e.target.value||"0",10)||0);summary()}});
 document.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c){cat=c;render()}});
 
 
-function orderNo(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};return "YQ-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+(Math.floor(Math.random()*9000)+1000)}
-function showOrderErr(m,id){$("oerr").textContent=m||"";if(id){$(id).focus()}}
-$("send").addEventListener("click",function(e){e.preventDefault();var t=T[lang],g=function(i){return $(i).value.trim()};
- showOrderErr("");
- if(!cartIds().length&&!Object.keys(qty).some(function(k){return qty[k]>0})){showOrderErr(t.none);return}
- if(g("name").length<2){showOrderErr(t.eName,"name");return}
- if(g("phone").replace(/\D/g,"").length<8){showOrderErr(t.ePhone,"phone");return}
- var no=orderNo(),m=build();if(!m)return;m=t.oPrefix+": "+no+"\n"+m;
- var url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m);
- $("onum").textContent=no;$("okmsg").textContent=m;$("okwa").href=url;$("okmail").textContent=t.okMailWait;
- $("oform").hidden=true;$("okc").hidden=false;$("okc").scrollIntoView({behavior:"smooth",block:"center"});
- window.open(url,"_blank","noopener");
- var done=function(ok){$("okmail").textContent=ok?t.okMailOk:t.okMailNo};
- try{fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:"طلب جديد "+no+" من Yaqeen",_captcha:"false",_template:"table",order_number:no,name:g("name"),phone:g("phone"),address:g("addr"),notes:g("notes"),order:m})}).then(function(r){return r.json()}).then(function(j){done(j&&(j.success===true||j.success==="true"))}).catch(function(){done(false)})}catch(x){done(false)}
- qty={};uiUpdate();render()});
-$("oform").addEventListener("submit",function(e){e.preventDefault();$("send").click()});
-$("oknew").addEventListener("click",function(){$("okc").hidden=true;$("oform").hidden=false;["name","phone","addr","notes"].forEach(function(i){$(i).value=""})});
 /* ===== cart / wishlist / compare / menu / search ===== */
 var X={ar:{home:"الرئيسية",secs:"الأقسام",about:"معلومات عنا",contact:"اتصل بنا",cart:"عرض سلة الطلبات",wish:"قائمة الأمنيات",cmp:"مقارنة",add:"أضف إلى سلة الطلبات",added:"تمت الإضافة إلى سلة الطلبات",cartT:"سلة الطلبات",wishT:"قائمة الأمنيات",cmpT:"مقارنة المنتجات",emptyC:"سلة الطلبات فارغة. أضف منتجات من الأقسام ثم اطلب عرض السعر.",emptyW:"لا توجد منتجات في قائمة الأمنيات.",emptyM:"اختر منتجين أو أكثر للمقارنة بينها (حتى 4 منتجات).",rfq:"اطلب عرض سعر عبر واتساب",rm:"حذف",w2c:"أضف للسلة",search:"ابحث عن منتج",nores:"لا توجد منتجات مطابقة.",sample:"عينة",catL:"القسم",minL:"الحد الأدنى للطلب",unitL:"الوحدة",cmax:"يمكن مقارنة 4 منتجات كحد أقصى",msg:"السلام عليكم، أرغب في الحصول على عرض سعر للمنتجات التالية:",bye:"شكرًا لكم، (شركة يقين)",items:"منتج"},
 en:{home:"Home",secs:"Sections",about:"About us",contact:"Contact us",cart:"View order cart",wish:"Wishlist",cmp:"Compare",add:"Add to order cart",added:"Added to the order cart",cartT:"Order cart",wishT:"Wishlist",cmpT:"Compare products",emptyC:"Your order cart is empty. Add products, then request a quote.",emptyW:"No products in your wishlist.",emptyM:"Pick two or more products to compare (up to 4).",rfq:"Request a quote on WhatsApp",rm:"Remove",w2c:"Add to cart",search:"Search products",nores:"No matching products.",sample:"Sample",catL:"Section",minL:"Minimum order",unitL:"Unit",cmax:"You can compare up to 4 products",msg:"Hello, I would like a price quote for these products:",bye:"Thank you, (Yaqeen)",items:"items"}};
@@ -78,7 +58,7 @@ function thumb(p){return p.img?"<img src='"+esc(p.img)+"' alt=''>":"<span class=
 function pnRender(){if(!pnMode)return;var x=XX(),h="",f="",t="";
  if(pnMode=="cart"){t=x.cartT;var ids=cartIds();
   h=ids.length?ids.map(function(k){var p=prod(k),q=qty[k];return "<div class='li'>"+thumb(p)+"<div class='lt'><b>"+esc(p[lang])+"</b><small>"+x.minL+": "+p.min+" "+esc(un(p,p.min))+"</small><div class='qc'><button type='button' data-dec='"+k+"' aria-label='-'>&minus;</button><input type='number' min='1' value='"+q+"' data-setq='"+k+"'><button type='button' data-inc='"+k+"' aria-label='+'>+</button><span>"+esc(un(p,q))+"</span></div></div><button type='button' class='rm' data-rm='"+k+"' aria-label='"+x.rm+"'>&times;</button></div>"}).join(""):"<p class='emp'>"+x.emptyC+"</p>";
-  f=ids.length?"<a class='btn rfq' href='#order' data-pclose='1'>"+(T[lang].chk)+"</a><a class='btn rfq' target='_blank' rel='noopener' href='"+waLink(cartMsg())+"'>"+x.rfq+"</a>":""}
+  f=ids.length?"<a class='btn rfq' href='checkout.html' data-pclose='1'>"+(T[lang].chk)+"</a><a class='btn rfq' target='_blank' rel='noopener' href='"+waLink(cartMsg())+"'>"+x.rfq+"</a>":""}
  else if(pnMode=="wish"){t=x.wishT;
   h=wish.length?wish.filter(prod).map(function(k){var p=prod(k);return "<div class='li'>"+thumb(p)+"<div class='lt'><b>"+esc(p[lang])+"</b><small>"+esc(catName(p.cat))+"</small><button type='button' class='sm' data-w2c='"+k+"'>"+x.w2c+"</button></div><button type='button' class='rm' data-rmw='"+k+"' aria-label='"+x.rm+"'>&times;</button></div>"}).join(""):"<p class='emp'>"+x.emptyW+"</p>"}
  else{t=x.cmpT;
