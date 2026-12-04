@@ -13,3 +13,6 @@
 .zlx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:1px solid #d9b45f55;background:#0b1020cc;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 body.zlock{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.zl,.zl img{transition:none}}
+
+/* keep floating buttons under the zoom overlay */
+body.zlock .wafloat,body.zlock .progress,body.zlock .cur{opacity:0!important;pointer-events:none!important}
