@@ -40,3 +40,10 @@ section:not(.hero){padding:60px 6vw}
 .flags{gap:10px;flex-wrap:nowrap}
 .flags .pflag{width:36px;flex:0 0 auto}
 @media (max-width:720px){.flags{gap:8px}.flags .pflag{width:28px}}
+/* --- v11: phone-width hero is compact: no dead space above the icon ring or under the CTA --- */
+@media (max-width:720px){
+  .hero{min-height:0!important;align-items:flex-start!important;justify-content:flex-start!important;
+        padding-top:calc(var(--hh,130px) + 6px)!important;padding-bottom:14px!important}
+  .hero::after{display:none!important}
+  section#products{padding-top:16px!important}
+}
