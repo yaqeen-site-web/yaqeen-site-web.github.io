@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إتمام الطلب | Yaqeen</title>
+<meta name="description" content="صفحة إتمام الطلب في موقع شركة يقين للتجارة والتوزيع.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com https://cdn-img.oraimo.com; connect-src https://formsubmit.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080c16">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23080c16'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d9b45f'>Y</text></svg>">
+<link rel="stylesheet" href="css/style.v2.css">
+<link rel="stylesheet" href="v3.css">
+</head>
+<body class="ck">
+<div class="cktop">
+  <a class="cklogo" href="index.html">Yaqeen</a>
+  <div class="cktopr">
+    <a class="ckback" href="index.html#products" data-i="back"></a>
+    <button type="button" class="cklang" id="lang" aria-label="language"></button>
+  </div>
+</div>
+
+<main class="ckwrap">
+  <h1 class="ckh1" data-i="title"></h1>
+  <ol class="cksteps" id="steps"><li class="on" data-i="st1"></li><li data-i="st2"></li><li data-i="st3"></li></ol>
+
+  <div id="view">
+    <div class="ckgrid">
+      <div class="ckcol">
+        <div class="card ckcard">
+          <h2 data-i="cartT"></h2>
+          <div id="items"></div>
+          <p class="note" id="cnt"></p>
+          <div id="empty" hidden>
+            <p data-i="emptyT"></p>
+            <a class="btn" href="index.html#products" data-i="browse"></a>
+          </div>
+        </div>
+      </div>
+      <div class="ckcol">
+        <form class="card ckcard" id="form" novalidate>
+          <h2 data-i="formT"></h2>
+          <label for="name" data-i="fName"></label>
+          <input type="text" id="name" maxlength="100" autocomplete="name">
+          <label for="phone" data-i="fPhone"></label>
+          <input type="tel" id="phone" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr">
+          <label for="mail" data-i="fMail"></label>
+          <input type="email" id="mail" maxlength="120" autocomplete="email" dir="ltr">
+          <label for="addr" data-i="fAddr"></label>
+          <textarea id="addr" rows="2" maxlength="300"></textarea>
+          <label for="notes" data-i="fNotes"></label>
+          <textarea id="notes" rows="2" maxlength="300"></textarea>
+          <p class="note" data-i="oNote"></p>
+          <p class="ckerr" id="err" role="alert"></p>
+          <button class="btn wa cksend" type="submit" id="send" data-i="send"></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card okc ckok" id="ok" hidden>
+    <div class="okt"><span class="okm">&#10003;</span><h2 data-i="okT"></h2></div>
+    <p class="okn"><span data-i="okNum"></span> <b id="onum" dir="ltr"></b></p>
+    <p data-i="okP1"></p>
+    <p class="note" id="mailst"></p>
+    <pre id="omsg" class="okmsg"></pre>
+    <a class="btn wa" id="okwa" target="_blank" rel="noopener" data-i="okWa"></a>
+    <div class="ckacts">
+      <button type="button" class="btn2" id="copy" data-i="copy"></button>
+      <a class="btn2" href="index.html" data-i="backShop"></a>
+    </div>
+  </div>
+</main>
+
+<script>var SPIMG={};</script>
+<script defer src="js/config.v2.js"></script>
+<script defer src="checkout.v3.js"></script>
+</body></html>
