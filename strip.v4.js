@@ -8,7 +8,8 @@
     var p=null,i;
     for(i=0;i<PRODUCTS.length;i++){if(String(PRODUCTS[i].id)===String(id)){p=PRODUCTS[i];break}}
     if(!p||!p.img)return;
-    html+='<span class="pi"><img src="'+p.img+'" alt="" decoding="async"></span>';
+    var u=(p.img&&p.img.indexOf("cdn.shopify.com")>-1)?p.img+(p.img.indexOf("?")>-1?"&":"?")+"width=300":p.img;
+    html+='<span class="pi"><img src="'+u+'" alt="" decoding="async" fetchpriority="low"></span>';
   });
   if(!html)return;
   wrap.innerHTML=html+html;
