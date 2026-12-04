@@ -27,3 +27,8 @@ html[lang=ar] .pstrip{direction:ltr}
 @keyframes pmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (hover:hover){.pstrip:hover .ptrack{animation-play-state:paused}}
 @media (prefers-reduced-motion: reduce){.ptrack{animation:none}.pstrip{overflow-x:auto}}
+
+/* ticker placed inside the hero, directly under the brands marquee */
+.hero .pstrip{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw);margin-block:16px 4px;padding:10px 0;background:transparent;border-block:0}
+.hero .pstrip .pi{width:92px;height:92px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+@media (max-width:600px){.hero .pstrip .pi{width:74px;height:74px;margin-inline-end:12px}.hero .pstrip{padding:6px 0;margin-block:10px 2px}}
