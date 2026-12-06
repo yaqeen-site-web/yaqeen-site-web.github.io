@@ -61,7 +61,7 @@ public class MainActivity extends Activity implements Store.Listener {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Store.get(this).addListener(this);
-        Img.init(getAssets());
+        Img.init(getAssets(), getCacheDir());
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Ui.BG);
@@ -86,6 +86,45 @@ public class MainActivity extends Activity implements Store.Listener {
 
         applyLanguage();
         render(false);
+        // The bundled catalogue is already on screen; the refresh starts after that.
+        root.postDelayed(new Runnable() {
+            @Override public void run() { refreshCatalogOnce(); }
+        }, 600);
+    }
+
+    private boolean refreshed = false;
+
+    /** One catalogue request per launch, after the first screen is up. Every failure is silent. */
+    private void refreshCatalogOnce() {
+        if (refreshed) return;
+        refreshed = true;
+        final android.content.Context app = getApplicationContext();
+        final android.content.SharedPreferences prefs =
+                app.getSharedPreferences("yaqeen", MODE_PRIVATE);
+        if (System.currentTimeMillis() - prefs.getLong("lastCheck", 0L) < 10 * 60 * 1000L) return;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String body = Remote.fetch(Remote.CATALOG_URL);
+                prefs.edit().putLong("lastCheck", System.currentTimeMillis()).apply();
+                if (body == null) return;
+                final Model next = Model.mergeIfNewer(Catalog.get(app), body);
+                if (next == null) return;
+                prefs.edit().putString("catalogJson", body)
+                        .putInt("catalogVersion", next.version).apply();
+                runOnUiThread(new Runnable() {
+                    @Override public void run() { applyCatalog(next); }
+                });
+            }
+        }).start();
+    }
+
+    /** Swaps in a newer catalogue without disturbing a form the user is filling in. */
+    private void applyCatalog(Model next) {
+        Catalog.set(next);
+        boolean typing = getCurrentFocus() instanceof EditText;
+        boolean listScreen = openProduct < 0
+                && (tab == TAB_HOME || tab == TAB_CATS || openCat != null);
+        if (!typing && listScreen) render(false); else updateNav();
     }
 
     // ---------------------------------------------------------------- insets

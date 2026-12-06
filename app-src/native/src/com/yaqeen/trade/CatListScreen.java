@@ -22,9 +22,9 @@ public final class CatListScreen {
 
     public View build() {
         boolean ar = Store.get(a).isArabic();
-        Catalog cat = Catalog.get(a);
-        Catalog.Category c = cat.category(catId);
-        List<Catalog.Product> items = cat.byCategory(catId);
+        Model cat = Catalog.get(a);
+        Model.Category c = cat.category(catId);
+        List<Model.Product> items = cat.byCategory(catId);
 
         LinearLayout wrap = new LinearLayout(a);
         wrap.setOrientation(LinearLayout.VERTICAL);

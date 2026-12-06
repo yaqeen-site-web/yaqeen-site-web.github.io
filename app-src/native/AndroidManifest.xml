@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.yaqeen.trade">
 
-    <!-- No permissions at all: the catalogue and photos ship inside the APK. -->
+    <!-- INTERNET is used for one thing only: fetching the published catalogue from the site
+         so a new product or a new photo appears without a new app version. No analytics,
+         no tracking, no ads, no third-party calls. Everything else works offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
 
     <application

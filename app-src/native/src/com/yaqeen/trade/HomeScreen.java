@@ -16,7 +16,7 @@ import java.util.List;
 /** Home tab: brand hero, category chips, then the native two-column product grid. */
 public final class HomeScreen {
     private final MainActivity a;
-    private final Catalog cat;
+    private final Model cat;
     private GridAdapter adapter;
     private LinearLayout chips;
     private TextView title;
@@ -140,7 +140,7 @@ public final class HomeScreen {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         addChip(Strings.t("all"), "");
-        for (Catalog.Category c : cat.categories) addChip(c.name(ar), c.id);
+        for (Model.Category c : cat.categories) addChip(c.name(ar), c.id);
         return hs;
     }
 
@@ -176,14 +176,14 @@ public final class HomeScreen {
     private void refresh() {
         boolean ar = Store.get(a).isArabic();
         String q = a.query().trim();
-        List<Catalog.Product> items;
+        List<Model.Product> items;
         String heading;
         if (!q.isEmpty()) {
             items = cat.search(q);
             heading = Strings.t("results") + " (" + items.size() + ")";
         } else if (!selected.isEmpty()) {
             items = cat.byCategory(selected);
-            Catalog.Category c = cat.category(selected);
+            Model.Category c = cat.category(selected);
             heading = (c == null ? "" : c.name(ar)) + " · " + items.size();
         } else {
             items = cat.products;

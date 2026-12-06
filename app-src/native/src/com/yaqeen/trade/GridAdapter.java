@@ -11,7 +11,7 @@ import java.util.List;
 /** Two-column product grid built on ListView so rows recycle and scrolling stays smooth. */
 public class GridAdapter extends BaseAdapter {
     private final MainActivity a;
-    private List<Catalog.Product> items = new ArrayList<>();
+    private List<Model.Product> items = new ArrayList<>();
     private final int gap;
 
     public GridAdapter(MainActivity a) {
@@ -19,8 +19,8 @@ public class GridAdapter extends BaseAdapter {
         this.gap = Ui.dp(a, 9);
     }
 
-    public void setItems(List<Catalog.Product> list) {
-        items = list == null ? new ArrayList<Catalog.Product>() : list;
+    public void setItems(List<Model.Product> list) {
+        items = list == null ? new ArrayList<Model.Product>() : list;
         notifyDataSetChanged();
     }
 

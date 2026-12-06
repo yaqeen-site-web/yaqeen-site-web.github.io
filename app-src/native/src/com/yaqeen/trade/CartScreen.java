@@ -18,7 +18,7 @@ import java.util.Map;
 /** Cart tab: the order lines, the order form, and the WhatsApp hand-off. */
 public final class CartScreen {
     private final MainActivity a;
-    private final Catalog cat;
+    private final Model cat;
     private EditText nameIn, phoneIn, addrIn, notesIn;
 
     public CartScreen(MainActivity a) {
@@ -88,7 +88,7 @@ public final class CartScreen {
         col.addView(total, tlp);
 
         for (Map.Entry<Integer, Integer> e : store.cartItems().entrySet()) {
-            Catalog.Product pr = cat.product(e.getKey());
+            Model.Product pr = cat.product(e.getKey());
             if (pr == null) continue;
             col.addView(line(pr, e.getValue(), ar));
         }
@@ -129,7 +129,7 @@ public final class CartScreen {
         return wrap;
     }
 
-    private View line(final Catalog.Product pr, final int qty, boolean ar) {
+    private View line(final Model.Product pr, final int qty, boolean ar) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -154,7 +154,7 @@ public final class CartScreen {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.CENTER));
         } else {
-            Img.load(iv, pr.img, Ui.dp(a, 52), Ui.dp(a, 52), android.R.color.transparent);
+            Img.load(iv, pr, Ui.dp(a, 52), Ui.dp(a, 52), android.R.color.transparent);
         }
         row.addView(thumb, new LinearLayout.LayoutParams(Ui.dp(a, 52), Ui.dp(a, 52)));
         row.addView(Ui.hspacer(a, 10));
@@ -268,7 +268,7 @@ public final class CartScreen {
         sb.append(Strings.t("order_subject")).append("\n\n");
         int i = 1;
         for (Map.Entry<Integer, Integer> e : store.cartItems().entrySet()) {
-            Catalog.Product pr = cat.product(e.getKey());
+            Model.Product pr = cat.product(e.getKey());
             if (pr == null) continue;
             sb.append(i++).append(") ").append(pr.name(ar))
               .append(" — ").append(e.getValue()).append(" ").append(pr.unit(ar))

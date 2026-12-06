@@ -15,7 +15,7 @@ public final class ProductCard {
 
     private ProductCard() {}
 
-    public static View build(final MainActivity a, final Catalog.Product p) {
+    public static View build(final MainActivity a, final Model.Product p) {
         boolean ar = Store.get(a).isArabic();
         int pad = Ui.dp(a, 1);
 
@@ -46,7 +46,7 @@ public final class ProductCard {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.CENTER));
         } else {
-            Img.load(iv, p.img, wantW, imgH, android.R.color.transparent);
+            Img.load(iv, p, wantW, imgH, android.R.color.transparent);
         }
         card.addView(plate, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, imgH));

@@ -13,7 +13,7 @@ import android.widget.TextView;
 /** Sections tab: the seven sections as native cards. */
 public final class CategoriesScreen {
     private final MainActivity a;
-    private final Catalog cat;
+    private final Model cat;
 
     public CategoriesScreen(MainActivity a) {
         this.a = a;
@@ -80,7 +80,7 @@ public final class CategoriesScreen {
             return row;
         }
 
-        private View card(final Catalog.Category c) {
+        private View card(final Model.Category c) {
             LinearLayout card = new LinearLayout(a);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setGravity(Gravity.CENTER_HORIZONTAL);

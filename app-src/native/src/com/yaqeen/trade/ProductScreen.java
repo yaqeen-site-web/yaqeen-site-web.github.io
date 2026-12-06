@@ -14,7 +14,7 @@ import android.widget.TextView;
 /** Product detail: big photo with pinch zoom, facts, quantity stepper, add to cart. */
 public final class ProductScreen {
     private final MainActivity a;
-    private final Catalog.Product p;
+    private final Model.Product p;
     private int qty;
 
     public ProductScreen(MainActivity a, int productId) {
@@ -61,7 +61,7 @@ public final class ProductScreen {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.CENTER));
         } else {
-            Img.load(zi, p.img, screenW, h, android.R.color.transparent);
+            Img.load(zi, p, screenW, h, android.R.color.transparent);
         }
         col.addView(photo, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, h));
