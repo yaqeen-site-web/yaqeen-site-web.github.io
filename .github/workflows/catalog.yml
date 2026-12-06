@@ -1,0 +1,38 @@
+name: Refresh app catalogue
+
+# Regenerates app/catalog.json + app/img/*.jpg from js/config.v2.js whenever the
+# catalogue source changes, so the app's silent refresh never drifts from the site.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/config.v2.js'
+      - 'js/images-a.v2.js'
+      - 'js/images-b.v2.js'
+      - 'app-src/native/tools/site_catalog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow
+      - run: python3 app-src/native/tools/site_catalog.py
+      - name: Commit if changed
+        run: |
+          git config user.name "Yaqeen catalogue"
+          git config user.email "yaqeen.site.web@users.noreply.github.com"
+          git add app/catalog.json app/img
+          if git diff --staged --quiet; then
+            echo "catalogue unchanged"
+          else
+            git commit -m "Refresh app catalogue from config.v2.js"
+            git push
+          fi
