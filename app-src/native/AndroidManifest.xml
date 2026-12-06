@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.yaqeen.trade"
-    android:versionCode="4"
-    android:versionName="2.0">
+    package="com.yaqeen.trade">
 
     <!-- No permissions at all: the catalogue and photos ship inside the APK. -->
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />

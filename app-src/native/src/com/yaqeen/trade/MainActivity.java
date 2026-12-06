@@ -374,6 +374,15 @@ public class MainActivity extends Activity implements Store.Listener {
 
     // ---------------------------------------------------------------- helpers
 
+    public String versionLabel() {
+        try {
+            android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return pi.versionName + " (" + (Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode) + ")";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public String query() { return query; }
 
     public void clearSearch() {

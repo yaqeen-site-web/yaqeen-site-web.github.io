@@ -244,7 +244,7 @@
    "unitEn": "piece",
    "descAr": "بطارية بديلة لآيفون 14 برو ماكس، سعة 4323 مللي أمبير.",
    "descEn": "Replacement battery for iPhone 14 Pro Max, 4323 mAh.",
-   "img": ""
+   "img": "img/p16.jpg"
   },
   {
    "id": 17,
@@ -257,7 +257,7 @@
    "unitEn": "piece",
    "descAr": "بطارية بديلة لآيفون 13 برو ماكس، سعة 4352 مللي أمبير.",
    "descEn": "Replacement battery for iPhone 13 Pro Max, 4352 mAh.",
-   "img": ""
+   "img": "img/p17.jpg"
   },
   {
    "id": 18,
@@ -270,7 +270,7 @@
    "unitEn": "piece",
    "descAr": "بطارية بديلة لآيفون 13، سعة 3227 مللي أمبير.",
    "descEn": "Replacement battery for iPhone 13, 3227 mAh.",
-   "img": ""
+   "img": "img/p18.jpg"
   },
   {
    "id": 19,
@@ -283,7 +283,7 @@
    "unitEn": "piece",
    "descAr": "شاشة بديلة إن سيل LCD لآيفون 14 برو، مقاس 6.1 بوصة، دقة 1179×2556.",
    "descEn": "In-cell LCD replacement screen for iPhone 14 Pro, 6.1 inch, 1179 x 2556.",
-   "img": ""
+   "img": "img/p19.jpg"
   },
   {
    "id": 20,
@@ -296,7 +296,7 @@
    "unitEn": "piece",
    "descAr": "شاشة بديلة إن سيل LCD تناسب آيفون 12 وآيفون 12 برو، مقاس 6.1 بوصة، دقة 1170×2532.",
    "descEn": "In-cell LCD replacement screen for iPhone 12 and 12 Pro, 6.1 inch, 1170 x 2532.",
-   "img": ""
+   "img": "img/p20.jpg"
   },
   {
    "id": 21,
@@ -309,7 +309,7 @@
    "unitEn": "piece",
    "descAr": "شاشة بديلة إن سيل LCD لآيفون 11 برو، مقاس 5.8 بوصة، دقة 1125×2436.",
    "descEn": "In-cell LCD replacement screen for iPhone 11 Pro, 5.8 inch, 1125 x 2436.",
-   "img": ""
+   "img": "img/p21.jpg"
   },
   {
    "id": 22,
@@ -322,7 +322,7 @@
    "unitEn": "piece",
    "descAr": "اللوحة الأم (الماذر بورد) لآيفون 11، معالج A13 Bionic.",
    "descEn": "Logic board (motherboard) for iPhone 11, A13 Bionic chip.",
-   "img": ""
+   "img": "img/p22.jpg"
   },
   {
    "id": 23,
@@ -335,7 +335,7 @@
    "unitEn": "piece",
    "descAr": "اللوحة الأم (الماذر بورد) لآيفون 11 برو، معالج A13 Bionic.",
    "descEn": "Logic board (motherboard) for iPhone 11 Pro, A13 Bionic chip.",
-   "img": ""
+   "img": "img/p23.jpg"
   },
   {
    "id": 24,
@@ -348,7 +348,7 @@
    "unitEn": "piece",
    "descAr": "اللوحة الأم (الماذر بورد) لآيفون 13، معالج A15 Bionic.",
    "descEn": "Logic board (motherboard) for iPhone 13, A15 Bionic chip.",
-   "img": ""
+   "img": "img/p24.jpg"
   },
   {
    "id": 25,
@@ -361,7 +361,7 @@
    "unitEn": "piece",
    "descAr": "وحدة مدخل الشحن Lightning مع الفلاتة لآيفون 11.",
    "descEn": "Lightning charging port assembly with flex cable for iPhone 11.",
-   "img": ""
+   "img": "img/p25.jpg"
   },
   {
    "id": 26,
@@ -374,7 +374,7 @@
    "unitEn": "piece",
    "descAr": "وحدة مدخل الشحن Lightning مع الفلاتة تناسب آيفون 12 وآيفون 12 برو.",
    "descEn": "Lightning charging port assembly with flex cable for iPhone 12 and 12 Pro.",
-   "img": ""
+   "img": "img/p26.jpg"
   },
   {
    "id": 27,
@@ -387,7 +387,7 @@
    "unitEn": "piece",
    "descAr": "وحدة مدخل الشحن Lightning مع الفلاتة لآيفون 13 برو.",
    "descEn": "Lightning charging port assembly with flex cable for iPhone 13 Pro.",
-   "img": ""
+   "img": "img/p27.jpg"
   }
  ]
 }

@@ -11,6 +11,8 @@ OUT="$W/build"
 VC="${1:-4}"
 VN="${2:-2.0}"
 rm -rf "$OUT"; mkdir -p "$OUT/res" "$OUT/gen" "$OUT/classes" "$OUT/dex"
+command -v python3 >/dev/null || { echo "python3 is required for the asset check"; exit 1; }
+python3 "$N/tools/check_assets.py" "$N/assets"
 "$BT/aapt2" compile --dir "$N/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$AJ" \
   --manifest "$N/AndroidManifest.xml" \

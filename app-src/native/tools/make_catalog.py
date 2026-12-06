@@ -1,25 +1,84 @@
 #!/usr/bin/env python3
-"""Build assets/catalog.json + assets/img/*.jpg for the native app from the site's
-js/config.v2.js. Run from anywhere; writes into the given assets dir."""
-import re, sys, os, json, urllib.request, io
+"""Build assets/catalog.json + assets/img/*.jpg for the native app from the site source.
+
+Product photos come from two places in the website's js/ folder:
+  * an https URL in js/config.v2.js  (brand CDN)
+  * img:SPIMG[k]  -> base64 in js/images-a.v2.js / js/images-b.v2.js
+Every product must end up with its own photo file, otherwise this exits non-zero.
+
+Usage: make_catalog.py [assets_dir]
+"""
+import base64
+import io
+import json
+import os
+import re
+import sys
+import urllib.request
+
 from PIL import Image
 
-SRC = os.path.expanduser('~/work/site/js/config.v2.js')
+SITE = os.path.expanduser('~/work/site')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/work/proj/app/src/main/assets')
 IMGDIR = os.path.join(OUT, 'img')
+MAX_PX = 720
 os.makedirs(IMGDIR, exist_ok=True)
-s = open(SRC, encoding='utf8').read()
+
+cfg = open(os.path.join(SITE, 'js/config.v2.js'), encoding='utf8').read()
+
+
+def js_object_block(text, marker):
+    """Return the body of the object literal that starts right after `marker`."""
+    i = text.index(marker) + len(marker)
+    depth, j = 1, i
+    while depth > 0 and j < len(text):
+        c = text[j]
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+        elif c == '"':
+            j += 1
+            while j < len(text) and text[j] != '"':
+                if text[j] == '\\':
+                    j += 1
+                j += 1
+        j += 1
+    return text[i:j - 1]
+
+
+SPIMG = {}
+for fname, marker in (('images-a.v2.js', 'SPIMG={'), ('images-b.v2.js', 'Object.assign(SPIMG,{')):
+    src = open(os.path.join(SITE, 'js', fname), encoding='utf8').read()
+    body = js_object_block(src, marker)
+    for m in re.finditer(r'(\d+)\s*:\s*"data:image/(jpeg|png|webp);base64,([^"]+)"', body):
+        SPIMG[int(m.group(1))] = (m.group(2), m.group(3))
+
+categories = []
+for m in re.finditer(r'\{id:"(c\d+)",ar:"([^"]*)",en:"([^"]*)"\}', cfg):
+    categories.append({'id': m.group(1), 'ar': m.group(2), 'en': m.group(3)})
+
 
 def field(pat, line, default=''):
     m = re.search(pat, line)
     return m.group(1) if m else default
 
-cats = []
-for m in re.finditer(r'\{id:"(c\d+)",ar:"([^"]*)",en:"([^"]*)"\}', s):
-    cats.append({'id': m.group(1), 'ar': m.group(2), 'en': m.group(3)})
 
-products = []
-for line in s.splitlines():
+def save_image(im, dest):
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[3])
+        im = bg
+    else:
+        im = im.convert('RGB')
+    im.thumbnail((MAX_PX, MAX_PX), Image.LANCZOS)
+    im.save(dest, 'JPEG', quality=82, optimize=True)
+    return im.size
+
+
+products, manifest, problems = [], [], []
+for line in cfg.splitlines():
     m = re.match(r'\s*\{id:(\d+),cat:"(c\d+)",', line)
     if not m:
         continue
@@ -37,30 +96,51 @@ for line in s.splitlines():
     d = re.search(r'desc:\{ar:"((?:[^"\\]|\\.)*)",en:"((?:[^"\\]|\\.)*)"\}', line)
     p['descAr'] = d.group(1) if d else p['ar']
     p['descEn'] = d.group(2) if d else p['en']
-    img = field(r',img:"([^"]*)"', line)
-    p['img'] = ''
-    if img.startswith('http'):
-        dest = 'img/p%d.jpg' % pid
-        try:
-            req = urllib.request.Request(img, headers={'User-Agent': 'Mozilla/5.0'})
-            raw = urllib.request.urlopen(req, timeout=40).read()
-            im = Image.open(io.BytesIO(raw))
-            if im.mode in ('RGBA', 'LA', 'P'):
-                im = im.convert('RGBA')
-                bg = Image.new('RGB', im.size, (255, 255, 255))
-                bg.paste(im, mask=im.split()[3])
-                im = bg
-            else:
-                im = im.convert('RGB')
-            im.thumbnail((720, 720))
-            im.save(os.path.join(OUT, dest), 'JPEG', quality=82, optimize=True)
-            p['img'] = dest
-        except Exception as e:
-            print('IMG FAIL', pid, e, file=sys.stderr)
+
+    expr = field(r'img:([^,}]+)', line).strip()
+    dest_rel = 'img/p%d.jpg' % pid
+    dest = os.path.join(OUT, dest_rel)
+    source = 'missing'
+    try:
+        if expr.startswith('"http'):
+            url = expr.strip('"')
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            raw = urllib.request.urlopen(req, timeout=45).read()
+            size = save_image(Image.open(io.BytesIO(raw)), dest)
+            source = 'cdn'
+        else:
+            mm = re.match(r'SPIMG\[(\d+)\]', expr)
+            if not mm or int(mm.group(1)) not in SPIMG:
+                raise ValueError('unknown image expression %r' % expr)
+            fmt, b64 = SPIMG[int(mm.group(1))]
+            raw = base64.b64decode(b64)
+            size = save_image(Image.open(io.BytesIO(raw)), dest)
+            source = 'spimg[%s]' % mm.group(1)
+        p['img'] = dest_rel
+        manifest.append({'id': pid, 'file': dest_rel, 'w': size[0], 'h': size[1],
+                         'bytes': os.path.getsize(dest), 'source': source,
+                         'ar': p['ar'], 'en': p['en']})
+    except Exception as e:
+        p['img'] = ''
+        problems.append('product %d: %s (%s)' % (pid, e, expr))
     products.append(p)
 
-doc = {'whatsapp': '201273474911', 'categories': cats, 'products': products}
+doc = {'whatsapp': '201273474911', 'categories': categories, 'products': products}
 open(os.path.join(OUT, 'catalog.json'), 'w', encoding='utf8').write(
     json.dumps(doc, ensure_ascii=False, indent=1))
-print('cats', len(cats), 'products', len(products),
-      'with_img', sum(1 for p in products if p['img']))
+open(os.path.join(OUT, 'image_manifest.json'), 'w', encoding='utf8').write(
+    json.dumps(manifest, ensure_ascii=False, indent=1))
+
+print('categories %d, products %d, with photo %d' % (len(categories), len(products), len(manifest)))
+for row in manifest:
+    print('  %2d  %-12s %4dx%-4d %6dB  %s' % (row['id'], row['file'], row['w'], row['h'],
+                                               row['bytes'], row['source']))
+if problems:
+    print('MISSING PHOTOS:', file=sys.stderr)
+    for pr in problems:
+        print('  ' + pr, file=sys.stderr)
+    sys.exit(1)
+if len(manifest) != len(products):
+    print('photo count mismatch', file=sys.stderr)
+    sys.exit(1)
+print('ALL_PRODUCTS_HAVE_PHOTOS')
