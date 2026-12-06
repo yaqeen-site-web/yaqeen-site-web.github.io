@@ -1,0 +1,4 @@
+*.jks
+*.pw
+*.keystore
+local.properties
