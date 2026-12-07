@@ -56,6 +56,13 @@ public final class ChatScreen {
         status = Ui.text(a, "", 11, Ui.MUTED);
         titles.addView(status);
         head.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView adm = Ui.text(a, Strings.t("admin_link"), 11, Ui.MUTED);
+        adm.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6));
+        adm.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { a.showAdmin(); }
+        });
+        head.addView(adm);
+
         TextView info = Ui.text(a, Strings.t("contact_info"), 11, Ui.MUTED);
         info.setPadding(Ui.dp(a, 8), Ui.dp(a, 6), Ui.dp(a, 2), Ui.dp(a, 6));
         info.setOnClickListener(new View.OnClickListener() {

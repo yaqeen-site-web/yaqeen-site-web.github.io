@@ -72,6 +72,18 @@ public final class Strings {
         put("wa_chat", "محادثة واتساب", "Chat on WhatsApp");
         put("chat_btn", "الشات مع يقين", "Chat with Yaqeen");
         put("contact_info", "بيانات التواصل", "Contact details");
+        put("admin_link", "الإدارة", "Admin");
+        put("admin_title", "إدارة الشات", "Chat admin");
+        put("admin_password", "كلمة السر", "Password");
+        put("admin_code", "كود الأوتنتيكيتور (لو مفعّل)", "Authenticator code (if set)");
+        put("admin_login", "دخول", "Sign in");
+        put("admin_logout", "خروج", "Sign out");
+        put("admin_bad", "كلمة السر غلط", "Wrong password");
+        put("admin_off", "الإدارة مقفولة على السيرفر", "Admin is not set up on the server yet");
+        put("admin_expired", "الجلسة خلصت، ادخل تاني", "Session expired, sign in again");
+        put("admin_loading", "بنجيب المحادثات…", "Loading threads…");
+        put("admin_empty", "مفيش محادثات لسه.", "No threads yet.");
+        put("admin_reply_hint", "اكتب الرد…", "Write a reply…");
         put("chat_title", "الشات مع يقين", "Chat with Yaqeen");
         put("chat_intro", "اسأل عن أي منتج أو سعر وهنرد عليك هنا. الشات محتاج نت.", "Ask about any product or price and we answer here. Needs a connection.");
         put("chat_name", "اسمك", "Your name");

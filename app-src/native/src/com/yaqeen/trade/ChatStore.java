@@ -16,6 +16,14 @@ public final class ChatStore {
     }
 
     public String threadId() { return p.getString("threadId", null); }
+
+    /** Only the admin session token is kept, never the password. */
+    public String adminToken() { return p.getString("adminToken", null); }
+
+    public void setAdminToken(String t) {
+        if (t == null) p.edit().remove("adminToken").apply();
+        else p.edit().putString("adminToken", t).apply();
+    }
     public String token() { return p.getString("token", null); }
     public String name() { return p.getString("name", ""); }
     public String phone() { return p.getString("phone", ""); }

@@ -52,6 +52,7 @@ public class MainActivity extends Activity implements Store.Listener {
     private String openCat = null;
     private String query = "";
     private boolean openContact;
+    private boolean openAdmin;
 
     private static final class NavState {
         int tab; int product; String cat;
@@ -339,11 +340,14 @@ public class MainActivity extends Activity implements Store.Listener {
     }
 
     /** The تواصل tab is the chat; the contact details sit one tap away. */
+    public void showAdmin() { openAdmin = true; render(true); }
+
     public void showContactInfo() { openContact = true; render(true); }
 
     public void showChat() { openContact = false; tab = TAB_CONTACT; openProduct = -1; openCat = null; render(false); }
 
     public void back() {
+        if (openAdmin) { openAdmin = false; render(false); return; }
         if (openContact) { openContact = false; render(false); return; }
         if (!history.isEmpty()) {
             NavState s = history.pop();
@@ -364,7 +368,10 @@ public class MainActivity extends Activity implements Store.Listener {
     private void render(boolean animate) {
         View v;
         boolean slide = false;
-        if (openProduct >= 0) {
+        if (openAdmin) {
+            v = new AdminScreen(this).build();
+            slide = true;
+        } else if (openProduct >= 0) {
             v = new ProductScreen(this, openProduct).build();
             slide = true;
         } else if (openCat != null) {
