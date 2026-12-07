@@ -45,6 +45,9 @@ const q = {
   touchThread: db.prepare('UPDATE threads SET last = ? WHERE id = ?'),
   pingThread: db.prepare('UPDATE threads SET human_ping = ? WHERE id = ?'),
   insertToken: db.prepare('INSERT INTO tokens (hash, thread, created) VALUES (?,?,?)'),
+  deleteMessages: db.prepare('DELETE FROM messages WHERE thread = ?'),
+  deleteTokens: db.prepare('DELETE FROM tokens WHERE thread = ?'),
+  deleteThread: db.prepare('DELETE FROM threads WHERE id = ?'),
   tokenByHash: db.prepare('SELECT * FROM tokens WHERE hash = ?'),
   insertMessage: db.prepare('INSERT INTO messages (id, thread, author, body, ts) VALUES (?,?,?,?,?)'),
   messagesOf: db.prepare('SELECT id, author, body, ts FROM messages WHERE thread = ? ORDER BY ts ASC LIMIT 500'),
@@ -195,6 +198,15 @@ app.get('/', async (req, reply) => {
     + '</div></body></html>';
   reply.header('content-type', 'text/html; charset=utf-8');
   return reply.send(html);
+});
+
+app.delete('/admin/threads/:id', { preHandler: adminOnly }, async (req, reply) => {
+  const id = String(req.params.id || '');
+  if (!id) return reply.code(400).send({ error: 'bad_id' });
+  q.deleteMessages.run(id);
+  q.deleteTokens.run(id);
+  q.deleteThread.run(id);
+  return { ok: true };
 });
 
 app.get('/health', async () => ({ ok: true, ts: now() }));

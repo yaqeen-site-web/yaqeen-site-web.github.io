@@ -125,6 +125,10 @@ public final class ChatApi {
         return call("GET", "/admin/threads/" + threadId + "/messages", null, adminToken);
     }
 
+    public static Reply adminDelete(String adminToken, String threadId) {
+        return call("DELETE", "/admin/threads/" + threadId, null, adminToken);
+    }
+
     public static Reply adminReply(String adminToken, String threadId, String text) {
         return call("POST", "/admin/threads/" + threadId + "/reply",
                 "{\"body\":\"" + esc(text) + "\"}", adminToken);

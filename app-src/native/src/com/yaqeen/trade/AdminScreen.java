@@ -166,6 +166,21 @@ public final class AdminScreen {
                             row.setBackground(Ui.ripple(a, Ui.roundStroke(Ui.SURF, 12, Ui.LINE, 1, a)));
                             row.addView(Ui.label(a, name, 14, Ui.TXT, true));
                             row.addView(Ui.text(a, phone, 11, Ui.MUTED));
+                            TextView del = Ui.text(a, Strings.t("admin_delete"), 10, Ui.ERR);
+                            del.setPadding(0, Ui.dp(a, 4), 0, 0);
+                            del.setOnClickListener(new View.OnClickListener() {
+                                @Override public void onClick(View v) {
+                                    new Thread(new Runnable() {
+                                        @Override public void run() {
+                                            ChatApi.adminDelete(cs.adminToken(), id);
+                                            a.runOnUiThread(new Runnable() {
+                                                @Override public void run() { a.rebuild(); }
+                                            });
+                                        }
+                                    }).start();
+                                }
+                            });
+                            row.addView(del);
                             LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                             rlp.topMargin = Ui.dp(a, 8);

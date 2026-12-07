@@ -84,6 +84,7 @@ public final class Strings {
         put("admin_loading", "بنجيب المحادثات…", "Loading threads…");
         put("admin_empty", "مفيش محادثات لسه.", "No threads yet.");
         put("admin_reply_hint", "اكتب الرد…", "Write a reply…");
+        put("admin_delete", "حذف المحادثة", "Delete thread");
         put("chat_title", "الشات مع يقين", "Chat with Yaqeen");
         put("chat_intro", "اسأل عن أي منتج أو سعر وهنرد عليك هنا. الشات محتاج نت.", "Ask about any product or price and we answer here. Needs a connection.");
         put("chat_name", "اسمك", "Your name");
