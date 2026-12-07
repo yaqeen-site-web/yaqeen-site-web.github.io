@@ -146,20 +146,6 @@ public final class HomeScreen {
         nlp.topMargin = Ui.dp(a, 10);
         content.addView(note, nlp);
 
-        // the site's brand marquee: the names never stop moving
-        String[] stripItems;
-        if (cat.categories.isEmpty()) {
-            stripItems = new String[]{"YAQEEN", "\u064a\u0642\u064a\u0646"};
-        } else {
-            stripItems = new String[cat.categories.size()];
-            for (int i = 0; i < cat.categories.size(); i++) stripItems[i] = cat.categories.get(i).name(ar);
-        }
-        BrandStrip strip = new BrandStrip(a, stripItems);
-        LinearLayout.LayoutParams stripLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 26));
-        stripLp.topMargin = Ui.dp(a, 12);
-        content.addView(strip, stripLp);
-
         card.addView(content, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;

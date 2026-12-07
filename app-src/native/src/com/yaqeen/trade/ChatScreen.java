@@ -44,10 +44,10 @@ public final class ChatScreen {
         LinearLayout head = new LinearLayout(a);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView back = Ui.label(a, ar ? "\u2039" : "\u2039", 26, Ui.GOLD, true);
+        TextView back = Ui.label(a, "\u2039", 26, Ui.GOLD, true);
         back.setPadding(Ui.dp(a, 2), 0, Ui.dp(a, 12), 0);
         back.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { a.closeChat(); }
+            @Override public void onClick(View v) { a.back(); }
         });
         head.addView(back);
         LinearLayout titles = new LinearLayout(a);
@@ -56,6 +56,12 @@ public final class ChatScreen {
         status = Ui.text(a, "", 11, Ui.MUTED);
         titles.addView(status);
         head.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView info = Ui.text(a, Strings.t("contact_info"), 11, Ui.MUTED);
+        info.setPadding(Ui.dp(a, 8), Ui.dp(a, 6), Ui.dp(a, 2), Ui.dp(a, 6));
+        info.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { a.showContactInfo(); }
+        });
+        head.addView(info);
         col.addView(head);
 
         if (cs.threadId() == null) buildStart(col, ar);

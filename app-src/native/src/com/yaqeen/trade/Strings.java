@@ -71,6 +71,7 @@ public final class Strings {
              "Yaqeen supplies shops and companies wholesale: spare parts, electronics and mobile & laptop accessories at wholesale prices, delivered nationwide.");
         put("wa_chat", "محادثة واتساب", "Chat on WhatsApp");
         put("chat_btn", "الشات مع يقين", "Chat with Yaqeen");
+        put("contact_info", "بيانات التواصل", "Contact details");
         put("chat_title", "الشات مع يقين", "Chat with Yaqeen");
         put("chat_intro", "اسأل عن أي منتج أو سعر وهنرد عليك هنا. الشات محتاج نت.", "Ask about any product or price and we answer here. Needs a connection.");
         put("chat_name", "اسمك", "Your name");
