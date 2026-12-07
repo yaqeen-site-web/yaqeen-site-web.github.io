@@ -88,7 +88,7 @@ section:not(.hero){padding:60px 6vw}
 /* Hero 2.7: theme-driven. Every colour below comes from app/theme.json via js/theme.js,
    the same document the Android app reads, so the two cannot drift. */
 .hero{background:
-  radial-gradient(120% 92% at 50% 46%, transparent 48%, var(--hero-vignette, #99010408) 100%),
+  radial-gradient(120% 92% at 50% 46%, transparent 48%, var(--hero-vignette, rgba(1,4,8,.60)) 100%),
   repeating-linear-gradient(45deg, var(--hero-lattice, rgba(217,180,95,.07)) 0 1px, transparent 1px 44px),
   repeating-linear-gradient(-45deg, var(--hero-lattice, rgba(217,180,95,.07)) 0 1px, transparent 1px 44px),
   linear-gradient(var(--hero-bg-angle, 100deg), var(--hero-bg-from, #0B1B31), var(--hero-bg-to, #02040A)) !important}
@@ -99,9 +99,9 @@ section:not(.hero){padding:60px 6vw}
   top:calc(var(--glow-y, 20%) - var(--glow-size, 42vmax) / 2) !important;
   transform:none !important;
   background:radial-gradient(closest-side,
-    var(--glow-core, #66FFE9AE) 0%,
-    var(--glow-mid, #33E8C170) 38%,
-    var(--glow-edge, #14C79B3E) 62%,
+    var(--glow-core, rgba(255,233,174,.40)) 0%,
+    var(--glow-mid, rgba(232,193,112,.20)) 38%,
+    var(--glow-edge, rgba(199,155,62,.08)) 62%,
     transparent 78%) !important}
 .hero .orb{display:none !important}
 .hero .mark b{
@@ -109,7 +109,7 @@ section:not(.hero){padding:60px 6vw}
   background-size:250% 100% !important;
   -webkit-background-clip:text !important;background-clip:text !important;
   -webkit-text-fill-color:transparent !important;color:transparent !important;
-  filter:drop-shadow(0 0 10px var(--mark-halo, #8CF3D98B)) !important}
+  filter:drop-shadow(0 0 10px var(--mark-halo, rgba(243,217,139,.55))) !important}
 .hero h1{
   background:linear-gradient(180deg, var(--tag-top, #FFF3D2), var(--tag-bottom, #C79B3E)) !important;
   -webkit-background-clip:text !important;background-clip:text !important;
