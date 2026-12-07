@@ -106,6 +106,23 @@ function systemPrompt(ar, catalogue) {
   ].join('\n');
 }
 
+
+/**
+ * Models sometimes ignore the plain-text rule, and the app shows asterisks literally.
+ * Strip the common markup so every reply reads like a WhatsApp message.
+ */
+function plain(s) {
+  return String(s || '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*\u2022]\s+/gm, '')
+    .replace(/^\s*\d+[.)]\s+/gm, '')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+
 /**
  * Ask the model for one reply. Returns { ok, reply, ms, error }.
  * Never throws: the caller falls back to the rules engine on ok:false.
@@ -142,8 +159,9 @@ async function reply(message, catalogue, lang) {
     const text = await res.text();
     if (!res.ok) return { ok: false, error: 'http_' + res.status, detail: text.slice(0, 200), ms: Date.now() - started };
     const json = JSON.parse(text);
-    const out = json && json.choices && json.choices[0] && json.choices[0].message
-      ? String(json.choices[0].message.content || '').trim() : '';
+    const raw = json && json.choices && json.choices[0] && json.choices[0].message
+      ? String(json.choices[0].message.content || '') : '';
+    const out = plain(raw);
     if (!out) return { ok: false, error: 'empty', ms: Date.now() - started };
     return { ok: true, reply: out, ms: Date.now() - started, model: MODEL };
   } catch (e) {
@@ -153,4 +171,4 @@ async function reply(message, catalogue, lang) {
   }
 }
 
-module.exports = { enabled, reply, systemPrompt, catalogueContext, policyContext, MODEL, PROVIDER };
+module.exports = { enabled, reply, plain, systemPrompt, catalogueContext, policyContext, MODEL, PROVIDER };
