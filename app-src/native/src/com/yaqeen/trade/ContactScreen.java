@@ -120,7 +120,7 @@ public final class ContactScreen {
         dev.setGravity(Gravity.CENTER);
         col.addView(dev, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView ver = Ui.text(a, Strings.t("version") + " " + a.versionLabel(), 10, Ui.MUTED);
+        TextView ver = Ui.label(a, Strings.t("version") + ": " + a.versionLabel(), 12, Ui.TXT2, true);
         ver.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

@@ -416,7 +416,10 @@ public class MainActivity extends Activity implements Store.Listener {
     public String versionLabel() {
         try {
             android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-            return pi.versionName + " (" + (Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode) + ")";
+            long code = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+            String when = new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.US)
+                    .format(new java.util.Date(pi.lastUpdateTime));
+            return pi.versionName + " (" + code + ") \u00b7 " + when;
         } catch (Exception e) {
             return "";
         }

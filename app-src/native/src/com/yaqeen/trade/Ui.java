@@ -87,6 +87,18 @@ public final class Ui {
         return t;
     }
 
+    /** The wordmark with the site's gold shimmer sweep and halo (see ShimmerText). */
+    public static TextView shimmerWordmark(Context c, float sizeSp) {
+        ShimmerText t = new ShimmerText(c);
+        t.setText("YAQEEN");
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        t.setTypeface(SERIF);
+        t.setLetterSpacing(0.16f);
+        t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(false);
+        return t;
+    }
+
     /** The wordmark with the site's slow gold halo (see GlowText). */
     public static TextView glowWordmark(Context c, float sizeSp) {
         GlowText t = new GlowText(c);

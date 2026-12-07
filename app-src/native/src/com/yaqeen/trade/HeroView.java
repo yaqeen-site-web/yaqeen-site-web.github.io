@@ -41,6 +41,7 @@ public final class HeroView extends View {
             ps = new float[N], pa = new float[N], pp = new float[N];
 
     private final float sway, repel;
+    private final float intensity;
     private final boolean animate;
     private final Random rnd = new Random();
 
@@ -66,7 +67,8 @@ public final class HeroView extends View {
         sway = 14f * d;
         repel = 140f * d;
         lineW = Math.max(1f, d);
-        animate = !Motion.reduced(c);
+        intensity = Motion.intensity(c);
+        animate = intensity > 0f;
         dotPaint.setStyle(Paint.Style.FILL);
         linePaint.setStyle(Paint.Style.FILL);
         glowPaint.setFilterBitmap(true);
@@ -74,9 +76,9 @@ public final class HeroView extends View {
         for (int i = 0; i < N; i++) {
             px[i] = r.nextFloat();
             py[i] = r.nextFloat();
-            pr[i] = (r.nextFloat() * 1.8f + 0.4f) * d;
+            pr[i] = (r.nextFloat() * 2.6f + 1.1f) * d;
             ps[i] = r.nextFloat() * 0.0004f + 0.00008f;
-            pa[i] = r.nextFloat() * 0.6f + 0.2f;
+            pa[i] = r.nextFloat() * 0.45f + 0.55f;
             pp[i] = r.nextFloat() * 6f;
         }
         setWillNotDraw(false);
@@ -166,7 +168,7 @@ public final class HeroView extends View {
                     y += dy / dd * (repel - dd) * 0.3f;
                 }
             }
-            float a = pa[i] * (0.6f + 0.4f * (float) Math.sin(t / 700f + pp[i]));
+            float a = pa[i] * (0.65f + 0.35f * (float) Math.sin(t / 700f + pp[i])) * (0.55f + 0.45f * intensity);
             int alpha = (int) (a * 255f);
             if (alpha < 8) alpha = 8;
             if (alpha > 255) alpha = 255;

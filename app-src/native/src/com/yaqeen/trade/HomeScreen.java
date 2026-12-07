@@ -94,7 +94,7 @@ public final class HomeScreen {
         LinearLayout content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.CENTER_HORIZONTAL);
-        int ph = Ui.dp(a, 18), pv = Ui.dp(a, 26);
+        int ph = Ui.dp(a, 18), pv = Ui.dp(a, 30);
         content.setPadding(ph, pv, ph, pv);
 
         LinearLayout mark = new LinearLayout(a);
@@ -102,7 +102,7 @@ public final class HomeScreen {
         mark.setGravity(Gravity.CENTER);
         TextView d1 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
         TextView d2 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
-        TextView word = Ui.glowWordmark(a, 27);
+        TextView word = Ui.shimmerWordmark(a, 27);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wlp.setMarginStart(Ui.dp(a, 10));
@@ -145,6 +145,20 @@ public final class HomeScreen {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = Ui.dp(a, 10);
         content.addView(note, nlp);
+
+        // the site's brand marquee: the names never stop moving
+        String[] stripItems;
+        if (cat.categories.isEmpty()) {
+            stripItems = new String[]{"YAQEEN", "\u064a\u0642\u064a\u0646"};
+        } else {
+            stripItems = new String[cat.categories.size()];
+            for (int i = 0; i < cat.categories.size(); i++) stripItems[i] = cat.categories.get(i).name(ar);
+        }
+        BrandStrip strip = new BrandStrip(a, stripItems);
+        LinearLayout.LayoutParams stripLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 26));
+        stripLp.topMargin = Ui.dp(a, 12);
+        content.addView(strip, stripLp);
 
         card.addView(content, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

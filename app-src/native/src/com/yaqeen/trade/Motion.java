@@ -11,6 +11,15 @@ import android.provider.Settings;
 public final class Motion {
     private Motion() {}
 
+    /**
+     * How much motion to draw: 1 normally, 0.45 when the system animator scale is 0 (battery saver
+     * or "remove animations"). It never returns 0: the brand motion stays visible, just calmer,
+     * because a still screen is what "nothing works" looks like to the person holding the phone.
+     */
+    public static float intensity(Context c) {
+        return reduced(c) ? 0.45f : 1f;
+    }
+
     public static boolean reduced(Context c) {
         try {
             return Settings.Global.getFloat(c.getContentResolver(),

@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 2400
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Ar,Noto Sans Arabic,58,&H00ECE6D6,&H000000FF,&H00201008,&H90000000,-1,0,0,0,100,100,0,0,3,3,2,2,60,60,150,1
+Style: Label,Noto Sans Arabic,40,&H005FB4D9,&H000000FF,&H00201008,&H90000000,-1,0,0,0,100,100,0,0,3,3,2,8,60,60,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.00,Label,,0,0,0,,تسجيل حقيقي من التطبيق على الموبايل (مش رسوم)
+Dialogue: 0,0:00:00.50,0:00:06.00,Ar,,0,0,0,,1. فتح التطبيق والأنيميشن شغال
+Dialogue: 0,0:00:06.00,0:00:10.00,Ar,,0,0,0,,2. قسم السماعات
+Dialogue: 0,0:00:10.00,0:00:15.00,Ar,,0,0,0,,3. صفحة المنتج: الصورة والسعر والمقاسات
+Dialogue: 0,0:00:15.00,0:00:19.00,Ar,,0,0,0,,4. تكبير الصورة
+Dialogue: 0,0:00:19.00,0:00:23.00,Ar,,0,0,0,,5. اختيار المقاس
+Dialogue: 0,0:00:23.00,0:00:27.00,Ar,,0,0,0,,6. أضف إلى السلة
+Dialogue: 0,0:00:27.00,0:00:33.00,Ar,,0,0,0,,7. السلة وبيانات الطلب
+Dialogue: 0,0:00:33.00,0:00:40.00,Ar,,0,0,0,,8. الطلب على واتساب
+Dialogue: 0,0:00:40.00,0:00:46.00,Ar,,0,0,0,,9. تغيير اللغة عربي / إنجليزي
+Dialogue: 0,0:00:46.00,0:00:56.00,Ar,,0,0,0,,10. وضع الطيران: التطبيق شغال من غير نت
+Dialogue: 0,0:00:56.00,0:01:30.00,Ar,,0,0,0,,11. تغيير السعر والمقاس على الموقع يوصل للتطبيق
