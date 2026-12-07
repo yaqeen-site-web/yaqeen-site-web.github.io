@@ -7,6 +7,10 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StrikethroughSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -81,6 +85,37 @@ public final class Ui {
         t.setLetterSpacing(0.16f);
         t.setGravity(Gravity.CENTER);
         return t;
+    }
+
+    /** The wordmark with the site's slow gold halo (see GlowText). */
+    public static TextView glowWordmark(Context c, float sizeSp) {
+        GlowText t = new GlowText(c);
+        t.setText("YAQEEN");
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        t.setTextColor(GOLD);
+        t.setTypeface(SERIF);
+        t.setLetterSpacing(0.16f);
+        t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(false);
+        return t;
+    }
+
+    /**
+     * The price line, the same rule the website uses: the price when it is set, otherwise
+     * "price coming soon", and the old price struck through when there is a discount.
+     */
+    public static CharSequence priceText(Context c, Model.Product p, int sizeIdx) {
+        int v = p.priceFor(sizeIdx), o = p.oldFor(sizeIdx);
+        if (v <= 0) return Strings.t("price_soon");
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        sb.append(v + " " + Strings.t("egp"));
+        if (o > v) {
+            int st = sb.length();
+            sb.append("  " + o + " " + Strings.t("egp"));
+            sb.setSpan(new StrikethroughSpan(), st, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new ForegroundColorSpan(MUTED), st, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return sb;
     }
 
     public static ImageView icon(Context c, int res, int tint, float sizeDp) {

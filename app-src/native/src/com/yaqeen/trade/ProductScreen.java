@@ -6,6 +6,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -16,11 +17,17 @@ public final class ProductScreen {
     private final MainActivity a;
     private final Model.Product p;
     private int qty;
+    private int sizeIdx = -1;
+    private TextView priceView;
 
     public ProductScreen(MainActivity a, int productId) {
         this.a = a;
         this.p = Catalog.get(a).product(productId);
         this.qty = p == null ? 1 : p.min;
+        if (p != null && !p.sizes.isEmpty()) {
+            this.sizeIdx = Math.max(0, Store.get(a).sizeOf(p.id));
+            if (this.sizeIdx >= p.sizes.size()) this.sizeIdx = 0;
+        }
     }
 
     public View build() {
@@ -83,6 +90,50 @@ public final class ProductScreen {
         TextView name = Ui.label(a, p.name(ar), 17, Ui.TXT, true);
         name.setLineSpacing(Ui.dp(a, 2), 1f);
         body.addView(name);
+
+        priceView = Ui.label(a, Ui.priceText(a, p, sizeIdx), 16,
+                p.priceFor(sizeIdx) > 0 ? Ui.GOLD : Ui.MUTED, true);
+        LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        prlp.topMargin = Ui.dp(a, 8);
+        body.addView(priceView, prlp);
+
+        if (!p.sizes.isEmpty()) {
+            TextView sizeLbl = Ui.label(a, Strings.t("sizes"), 11, Ui.MUTED, false);
+            LinearLayout.LayoutParams sllp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sllp.topMargin = Ui.dp(a, 12);
+            body.addView(sizeLbl, sllp);
+            HorizontalScrollView hs = new HorizontalScrollView(a);
+            hs.setHorizontalScrollBarEnabled(false);
+            final LinearLayout sizeRow = new LinearLayout(a);
+            sizeRow.setOrientation(LinearLayout.HORIZONTAL);
+            hs.addView(sizeRow, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            for (int i = 0; i < p.sizes.size(); i++) {
+                final int idx = i;
+                TextView chip = Ui.pill(a, p.sizes.get(i).name(ar), 11.5f, false);
+                chip.setTag(Integer.valueOf(i));
+                LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                clp2.setMarginEnd(Ui.dp(a, 7));
+                chip.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        sizeIdx = idx;
+                        Store.get(a).setSize(p.id, idx);
+                        priceView.setText(Ui.priceText(a, p, sizeIdx));
+                        priceView.setTextColor(p.priceFor(sizeIdx) > 0 ? Ui.GOLD : Ui.MUTED);
+                        styleSizes(sizeRow);
+                    }
+                });
+                sizeRow.addView(chip, clp2);
+            }
+            LinearLayout.LayoutParams hrlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            hrlp.topMargin = Ui.dp(a, 7);
+            body.addView(hs, hrlp);
+            styleSizes(sizeRow);
+        }
 
         TextView desc = Ui.text(a, p.desc(ar), 12.5f, Ui.TXT2);
         desc.setLineSpacing(Ui.dp(a, 4), 1f);
@@ -183,6 +234,17 @@ public final class ProductScreen {
         blp2.setMarginStart(Ui.dp(a, 12));
         photo.addView(back, blp2);
         return wrap;
+    }
+
+    private void styleSizes(LinearLayout row) {
+        for (int i = 0; i < row.getChildCount(); i++) {
+            TextView chip = (TextView) row.getChildAt(i);
+            boolean on = ((Integer) chip.getTag()).intValue() == sizeIdx;
+            chip.setTextColor(on ? Ui.BG : Ui.GOLD_L);
+            chip.setBackground(on
+                    ? Ui.ripple(a, Ui.round(Ui.GOLD, 22, a))
+                    : Ui.ripple(a, Ui.roundStroke(0x14D9B45F, 22, Ui.LINE, 1, a)));
+        }
     }
 
     private View factRow(String k, String v) {

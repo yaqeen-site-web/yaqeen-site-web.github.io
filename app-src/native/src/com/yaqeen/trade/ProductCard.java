@@ -72,6 +72,14 @@ public final class ProductCard {
             body.addView(brand, blp);
         }
 
+        TextView price = Ui.label(a, Ui.priceText(a, p, -1), 11.5f,
+                p.price > 0 ? Ui.GOLD : Ui.MUTED, true);
+        price.setMaxLines(1);
+        LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        prlp.topMargin = Ui.dp(a, 5);
+        body.addView(price, prlp);
+
         LinearLayout meta = new LinearLayout(a);
         meta.setOrientation(LinearLayout.HORIZONTAL);
         meta.setGravity(Gravity.CENTER_VERTICAL);

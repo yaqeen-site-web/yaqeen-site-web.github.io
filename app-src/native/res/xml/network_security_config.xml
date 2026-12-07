@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app talks to exactly one host: the shop's own site, over HTTPS, to refresh the catalogue.
+  - base-config blocks cleartext everywhere, so no plain HTTP request can ever be made.
+  - the domain-config for the shop's host trusts only the system certificate store, not
+    certificates the user installed, so a proxy or a fake CA on the device cannot read or
+    rewrite the catalogue.
+  - no pin-set: GitHub rotates the certificate for that host on its own schedule, and a pin
+    that is not updated would brick the refresh in every installed copy. The HTTPS-only,
+    one-host, system-CA rule is the hardening that cannot break the app.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">yaqeen-site-web.github.io</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

@@ -13,6 +13,14 @@ public final class Model {
         public String name(boolean arabic) { return arabic ? ar : en; }
     }
 
+    /** One size/variant of a product. price 0 means "use the product price". */
+    public static final class Size {
+        public final String ar, en;
+        public final int price;
+        public Size(String ar, String en, int price) { this.ar = ar; this.en = en; this.price = price; }
+        public String name(boolean arabic) { return arabic ? ar : en; }
+    }
+
     public static final class Product {
         public int id;
         public String cat = "", ar = "", en = "", brand = "";
@@ -22,7 +30,31 @@ public final class Model {
         public String imgUrl = "";     // remote photo, empty when the bundled one is final
         public String imgv = "";       // remote photo version key
         public int min = 1;
+        public int price = 0;          // 0 = not set yet, the site shows "price coming soon"
+        public int old = 0;            // price before a discount, 0 = none
+        public final List<Size> sizes = new ArrayList<>();
+        // A key that is absent from a refreshed document is different from a key set to 0:
+        // absent keeps the bundled value, 0 means the shop cleared it on purpose.
+        public boolean hasPrice, hasOld, hasSizes;
         public String name(boolean arabic) { return arabic ? ar : en; }
+        /** Price for a chosen size, falling back to the product price. */
+        public int priceFor(int sizeIdx) {
+            if (sizeIdx >= 0 && sizeIdx < sizes.size()) {
+                int sp = sizes.get(sizeIdx).price;
+                if (sp > 0) return sp;
+            }
+            return price;
+        }
+        public int oldFor(int sizeIdx) {
+            if (sizeIdx >= 0 && sizeIdx < sizes.size()) {
+                int sp = sizes.get(sizeIdx).price;
+                if (sp > 0) return sp > 0 && old > sp ? old : 0;
+            }
+            return old > price ? old : 0;
+        }
+        public String sizeName(int sizeIdx, boolean arabic) {
+            return sizeIdx >= 0 && sizeIdx < sizes.size() ? sizes.get(sizeIdx).name(arabic) : "";
+        }
         public String desc(boolean arabic) { return arabic ? descAr : descEn; }
         public String unit(boolean arabic) { return arabic ? unitAr : unitEn; }
     }
@@ -101,6 +133,23 @@ public final class Model {
                 pr.imgUrl = Json.str(p, "imgUrl", "");
                 pr.imgv = Json.str(p, "imgv", "");
                 pr.min = Math.max(1, Json.num(p, "min", 1));
+                pr.hasPrice = p.containsKey("price");
+                pr.price = Math.max(0, Json.num(p, "price", 0));
+                pr.hasOld = p.containsKey("old");
+                pr.old = Math.max(0, Json.num(p, "old", 0));
+                pr.hasSizes = p.containsKey("sizes");
+                List<Object> sz = Json.list(p.get("sizes"));
+                if (sz != null) {
+                    for (Object so : sz) {
+                        Map<String, Object> sm = Json.obj(so);
+                        if (sm == null) continue;
+                        String sa = Json.str(sm, "ar", ""), se = Json.str(sm, "en", "");
+                        if (sa.isEmpty() && se.isEmpty()) continue;
+                        if (sa.isEmpty()) sa = se;
+                        if (se.isEmpty()) se = sa;
+                        pr.sizes.add(new Size(sa, se, Math.max(0, Json.num(sm, "price", 0))));
+                    }
+                }
                 m.products.add(pr);
             }
         }
@@ -120,6 +169,11 @@ public final class Model {
         if (current != null) {
             for (Product rp : remote.products) {
                 Product lp = current.product(rp.id);
+                if (lp != null) {
+                    if (!rp.hasPrice) rp.price = lp.price;
+                    if (!rp.hasOld) rp.old = lp.old;
+                    if (!rp.hasSizes) rp.sizes.addAll(lp.sizes);
+                }
                 if (rp.img.isEmpty() && lp != null) rp.img = lp.img;
                 if (rp.img.isEmpty()) rp.img = "img/p" + rp.id + ".jpg";
             }

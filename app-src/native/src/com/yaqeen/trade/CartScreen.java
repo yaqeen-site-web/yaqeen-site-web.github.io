@@ -1,6 +1,7 @@
 package com.yaqeen.trade;
 
 import android.graphics.Color;
+import android.text.InputFilter;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -99,10 +100,10 @@ public final class CartScreen {
 
         col.addView(Ui.label(a, Strings.t("checkout"), 15, Ui.TXT, true));
         col.addView(Ui.spacer(a, 10));
-        col.addView(field(Strings.t("name"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME, false, true));
-        col.addView(field(Strings.t("phone"), "", InputType.TYPE_CLASS_PHONE, false, false));
-        col.addView(field(Strings.t("address"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, true, false));
-        col.addView(field(Strings.t("notes"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, true, false));
+        col.addView(field(Strings.t("name"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME, false, true, 60));
+        col.addView(field(Strings.t("phone"), "", InputType.TYPE_CLASS_PHONE, false, false, 20));
+        col.addView(field(Strings.t("address"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, true, false, 200));
+        col.addView(field(Strings.t("notes"), "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, true, false, 300));
 
         TextView send = Ui.label(a, Strings.t("send_wa"), 14, Ui.BG, true);
         send.setGravity(Gravity.CENTER);
@@ -166,6 +167,15 @@ public final class CartScreen {
         name.setEllipsize(TextUtils.TruncateAt.END);
         mid.addView(name);
 
+        String sizeName = pr.sizeName(Store.get(a).sizeOf(pr.id), ar);
+        if (!sizeName.isEmpty()) {
+            TextView sz = Ui.text(a, Strings.t("sizes") + ": " + sizeName, 10.5f, Ui.MUTED);
+            LinearLayout.LayoutParams szlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            szlp.topMargin = Ui.dp(a, 3);
+            mid.addView(sz, szlp);
+        }
+
         LinearLayout step = new LinearLayout(a);
         step.setOrientation(LinearLayout.HORIZONTAL);
         step.setGravity(Gravity.CENTER_VERTICAL);
@@ -213,7 +223,7 @@ public final class CartScreen {
         return row;
     }
 
-    private View field(String label, String hint, int type, boolean multiline, boolean isName) {
+    private View field(String label, String hint, int type, boolean multiline, boolean isName, int maxLen) {
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
@@ -233,6 +243,7 @@ public final class CartScreen {
         et.setTextSize(13);
         et.setTypeface(Ui.SANS);
         et.setInputType(type);
+        et.setFilters(new InputFilter[]{new InputFilter.LengthFilter(maxLen)});
         et.setBackground(Ui.roundStroke(Ui.SURF2, 12, Ui.LINE, 1, a));
         int p = Ui.dp(a, 12);
         et.setPadding(p, p, p, p);
@@ -252,16 +263,39 @@ public final class CartScreen {
         return box;
     }
 
+    /**
+     * Everything the form sends is cleaned and bounded here, whatever the keyboard or the
+     * clipboard put in: control characters and line breaks are dropped, runs of spaces collapse,
+     * and each field is capped at the same length the EditText enforces.
+     */
+    private static String clean(EditText et, int max) {
+        if (et == null) return "";
+        String s = et.getText().toString();
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length() && b.length() < max; i++) {
+            char ch = s.charAt(i);
+            if (ch == '\n' || ch == '\r' || ch == '\t') {
+                if (b.length() > 0 && b.charAt(b.length() - 1) != ' ') b.append(' ');
+                continue;
+            }
+            if (ch < 0x20 || ch == 0x7f) continue;
+            b.append(ch);
+        }
+        return b.toString().trim().replaceAll(" {2,}", " ");
+    }
+
     private void send() {
         boolean ar = Store.get(a).isArabic();
         Store store = Store.get(a);
-        String name = nameIn == null ? "" : nameIn.getText().toString().trim();
-        String phone = phoneIn == null ? "" : phoneIn.getText().toString().trim();
-        String addr = addrIn == null ? "" : addrIn.getText().toString().trim();
-        String notes = notesIn == null ? "" : notesIn.getText().toString().trim();
-        if (name.isEmpty()) { a.toast(Strings.t("err_name")); return; }
+        String name = clean(nameIn, 60);
+        String phone = clean(phoneIn, 20);
+        String addr = clean(addrIn, 200);
+        String notes = clean(notesIn, 300);
+        if (name.length() < 2) { a.toast(Strings.t("err_name")); return; }
         String digits = phone.replaceAll("[^0-9]", "");
-        if (digits.length() < 8) { a.toast(Strings.t("err_phone")); return; }
+        if (digits.startsWith("00")) digits = digits.substring(2);
+        if (digits.length() < 10 || digits.length() > 15) { a.toast(Strings.t("err_phone")); return; }
+        if (addr.length() < 5) { a.toast(Strings.t("err_address")); return; }
         if (store.cartLines() == 0) { a.toast(Strings.t("err_cart")); return; }
 
         StringBuilder sb = new StringBuilder();
@@ -270,9 +304,14 @@ public final class CartScreen {
         for (Map.Entry<Integer, Integer> e : store.cartItems().entrySet()) {
             Model.Product pr = cat.product(e.getKey());
             if (pr == null) continue;
-            sb.append(i++).append(") ").append(pr.name(ar))
-              .append(" — ").append(e.getValue()).append(" ").append(pr.unit(ar))
-              .append("\n");
+            int idx = store.sizeOf(e.getKey());
+            String sz = pr.sizeName(idx, ar);
+            sb.append(i++).append(") ").append(pr.name(ar));
+            if (!sz.isEmpty()) sb.append(" — ").append(sz);
+            sb.append(" — ").append(e.getValue()).append(" ").append(pr.unit(ar));
+            int unit = pr.priceFor(idx);
+            if (unit > 0) sb.append(" — ").append(unit).append(" ").append(Strings.t("egp"));
+            sb.append("\n");
         }
         sb.append("\n");
         sb.append(Strings.t("order_name")).append(": ").append(name).append("\n");

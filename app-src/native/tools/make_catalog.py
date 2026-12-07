@@ -64,6 +64,27 @@ def field(pat, line, default=''):
     return m.group(1) if m else default
 
 
+def parse_sizes(line):
+    """sizes:[{ar:"1 متر",en:"1 m",price:120}, ...] - price 0 means "use the product price".
+    Plain strings are accepted too: sizes:["1 m","2 m"]."""
+    m = re.search(r'sizes:\[(.*?)\]\s*[,}]', line)
+    if not m:
+        return []
+    body = m.group(1)
+    out = []
+    for sm in re.finditer(r'\{ar:"((?:[^"\\]|\\.)*)"\s*,\s*en:"((?:[^"\\]|\\.)*)"'
+                          r'(?:\s*,\s*price:(\d+))?\s*\}', body):
+        out.append({'ar': sm.group(1), 'en': sm.group(2),
+                    'price': int(sm.group(3) or 0)})
+    if out:
+        return out
+    for part in body.split(','):
+        s = part.strip().strip('"\'')
+        if s:
+            out.append({'ar': s, 'en': s, 'price': 0})
+    return out
+
+
 def save_image(im, dest):
     if im.mode in ('RGBA', 'LA', 'P'):
         im = im.convert('RGBA')
@@ -89,6 +110,9 @@ for line in cfg.splitlines():
         'en': field(r',en:"((?:[^"\\]|\\.)*)"', line),
         'brand': field(r',brand:"((?:[^"\\]|\\.)*)"', line),
         'min': int(field(r',min:(\d+)', line, '1')),
+        'price': int(field(r',price:(\d+)', line, '0')),
+        'old': int(field(r',old:(\d+)', line, '0')),
+        'sizes': parse_sizes(line),
     }
     u = re.search(r'unit:\{ar:"([^"]*)",en:"([^"]*)"\}', line)
     p['unitAr'] = u.group(1) if u else 'قطعة'

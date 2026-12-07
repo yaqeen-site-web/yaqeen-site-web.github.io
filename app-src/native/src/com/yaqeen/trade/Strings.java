@@ -41,6 +41,10 @@ public final class Strings {
         put("brand", "الماركة", "Brand");
         put("details", "التفاصيل", "Details");
         put("zoom_hint", "اضغط مرتين للتكبير", "Double tap to zoom");
+        put("price_soon", "السعر قريباً", "Price coming soon");
+        put("egp", "ج.م", "EGP");
+        put("sizes", "المقاسات", "Sizes");
+        put("err_address", "اكتب عنوان التوصيل", "Enter the delivery address");
 
         put("cart_title", "سلة الطلبات", "Your cart");
         put("cart_empty", "السلة فارغة", "Your cart is empty");

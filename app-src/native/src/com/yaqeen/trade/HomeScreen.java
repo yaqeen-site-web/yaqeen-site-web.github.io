@@ -4,8 +4,10 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -68,23 +70,39 @@ public final class HomeScreen {
     }
 
     private View hero(boolean ar) {
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
+        FrameLayout card = new FrameLayout(a);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{0xFF101C38, 0xFF0A0F1C});
         bg.setCornerRadius(Ui.dp(a, 20));
         bg.setStroke(Math.max(1, Ui.dp(a, 1)), Ui.LINE);
         card.setBackground(bg);
-        int ph = Ui.dp(a, 18), pv = Ui.dp(a, 22);
-        card.setPadding(ph, pv, ph, pv);
+        card.setClipToOutline(true);
+
+        // the site's hero motion sits behind the content and never takes a click
+        final HeroView motion = new HeroView(a);
+        card.addView(motion, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        card.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                int act = e.getActionMasked();
+                if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) motion.release();
+                else motion.touch(e.getX(), e.getY());
+                return false;
+            }
+        });
+
+        LinearLayout content = new LinearLayout(a);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setGravity(Gravity.CENTER_HORIZONTAL);
+        int ph = Ui.dp(a, 18), pv = Ui.dp(a, 26);
+        content.setPadding(ph, pv, ph, pv);
 
         LinearLayout mark = new LinearLayout(a);
         mark.setOrientation(LinearLayout.HORIZONTAL);
         mark.setGravity(Gravity.CENTER);
-        TextView d1 = Ui.text(a, "◆", 9, Ui.GOLD_D);
-        TextView d2 = Ui.text(a, "◆", 9, Ui.GOLD_D);
-        TextView word = Ui.wordmark(a, 27);
+        TextView d1 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
+        TextView d2 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
+        TextView word = Ui.glowWordmark(a, 27);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wlp.setMarginStart(Ui.dp(a, 10));
@@ -92,7 +110,7 @@ public final class HomeScreen {
         mark.addView(d1);
         mark.addView(word, wlp);
         mark.addView(d2);
-        card.addView(mark);
+        content.addView(mark);
 
         TextView tag = Ui.label(a, Strings.t("tagline"), 13, Ui.GOLD_L, true);
         tag.setGravity(Gravity.CENTER);
@@ -100,7 +118,7 @@ public final class HomeScreen {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tlp.topMargin = Ui.dp(a, 12);
-        card.addView(tag, tlp);
+        content.addView(tag, tlp);
 
         TextView tag2 = Ui.text(a, Strings.t("tagline2"), 12, Ui.TXT2);
         tag2.setGravity(Gravity.CENTER);
@@ -108,7 +126,7 @@ public final class HomeScreen {
         LinearLayout.LayoutParams t2lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         t2lp.topMargin = Ui.dp(a, 8);
-        card.addView(tag2, t2lp);
+        content.addView(tag2, t2lp);
 
         TextView cta = Ui.pill(a, Strings.t("hero_cta"), 13, true);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
@@ -119,14 +137,17 @@ public final class HomeScreen {
         cta.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { a.goTab(MainActivity.TAB_CATS); }
         });
-        card.addView(cta, clp);
+        content.addView(cta, clp);
 
         TextView note = Ui.text(a, Strings.t("hero_note"), 10.5f, Ui.MUTED);
         note.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = Ui.dp(a, 10);
-        card.addView(note, nlp);
+        content.addView(note, nlp);
+
+        card.addView(content, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;
     }
 

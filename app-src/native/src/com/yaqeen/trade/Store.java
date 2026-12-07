@@ -18,6 +18,7 @@ public final class Store {
 
     private final SharedPreferences prefs;
     private final LinkedHashMap<Integer, Integer> cart = new LinkedHashMap<>();
+    private final LinkedHashMap<Integer, Integer> sizes = new LinkedHashMap<>();
     private boolean arabic = true;
     private final List<Listener> listeners = new ArrayList<>();
 
@@ -31,6 +32,14 @@ public final class Store {
                 for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
                     String k = it.next();
                     cart.put(Integer.parseInt(k), o.optInt(k, 1));
+                }
+            }
+            String rawSizes = prefs.getString("cartSizes", "");
+            if (rawSizes != null && !rawSizes.isEmpty()) {
+                JSONObject o = new JSONObject(rawSizes);
+                for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    sizes.put(Integer.parseInt(k), o.optInt(k, 0));
                 }
             }
         } catch (Exception ignored) { }
@@ -75,11 +84,32 @@ public final class Store {
 
     public void remove(int productId) {
         cart.remove(productId);
+        sizes.remove(productId);
+        saveSizes();
         saveCart();
         notifyAll_();
     }
 
     public void clearCart() { cart.clear(); saveCart(); notifyAll_(); }
+
+    /** The size/variant chosen for a product, -1 when the product has none. */
+    public int sizeOf(int productId) {
+        Integer v = sizes.get(productId);
+        return v == null ? -1 : v;
+    }
+
+    public void setSize(int productId, int idx) {
+        sizes.put(productId, idx);
+        saveSizes();
+    }
+
+    private void saveSizes() {
+        try {
+            JSONObject o = new JSONObject();
+            for (Map.Entry<Integer, Integer> e : sizes.entrySet()) o.put(String.valueOf(e.getKey()), e.getValue());
+            prefs.edit().putString("cartSizes", o.toString()).apply();
+        } catch (Exception ignored) { }
+    }
 
     public int qtyOf(int productId) {
         Integer v = cart.get(productId);

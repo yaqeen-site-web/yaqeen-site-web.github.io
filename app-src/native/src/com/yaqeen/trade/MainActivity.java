@@ -434,14 +434,28 @@ public class MainActivity extends Activity implements Store.Listener {
     }
 
     /** Opens WhatsApp with the order text; no INTERNET permission is needed for this. */
+    /**
+     * Hands the order to WhatsApp as an explicit intent: the package is named, so the text cannot
+     * be picked up by any other app that happens to answer a wa.me link. If neither WhatsApp nor
+     * WhatsApp Business is installed the order text is NOT sent anywhere else; the user is told
+     * the number instead.
+     */
     public void sendWhatsApp(String text) {
-        try {
-            String url = "https://wa.me/" + Catalog.get(this).whatsapp + "?text=" + Uri.encode(text);
-            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(i);
-        } catch (Exception e) {
-            toast(Strings.t("wa_fallback"));
+        String num = Catalog.get(this).whatsapp;
+        String encoded = Uri.encode(text);
+        String[] targets = {"com.whatsapp", "com.whatsapp.w4b"};
+        for (String pkg : targets) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://wa.me/" + num + "?text=" + encoded));
+                i.setPackage(pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                return;
+            } catch (Throwable ignored) {
+                // try the next WhatsApp package
+            }
         }
+        toast(Strings.t("wa_fallback"));
     }
 }
