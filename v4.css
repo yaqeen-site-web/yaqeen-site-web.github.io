@@ -103,9 +103,12 @@ section:not(.hero){padding:60px 6vw}
     var(--glow-mid, #33E8C170) 38%,
     var(--glow-edge, #14C79B3E) 62%,
     transparent 78%) !important}
+.hero .orb{display:none !important}
 .hero .mark b{
   background:var(--mark-grad, linear-gradient(100deg,#FFFDF2,#B98A2E,#5E3F0D,#F7E6B4)) !important;
   background-size:250% 100% !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important;
   filter:drop-shadow(0 0 10px var(--mark-halo, #8CF3D98B)) !important}
 .hero h1{
   background:linear-gradient(180deg, var(--tag-top, #FFF3D2), var(--tag-bottom, #C79B3E)) !important;
