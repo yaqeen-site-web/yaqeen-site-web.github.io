@@ -90,8 +90,30 @@ public class MainActivity extends Activity implements Store.Listener {
         render(false);
         // The bundled catalogue is already on screen; the refresh starts after that.
         root.postDelayed(new Runnable() {
-            @Override public void run() { refreshCatalogOnce(); }
+            @Override public void run() { refreshCatalogOnce(); refreshThemeOnce(); }
         }, 600);
+    }
+
+    private boolean themeChecked = false;
+
+    /**
+     * One theme request per launch. The bundled values are already on screen, so a failure is
+     * invisible; when the published theme differs, the screen is redrawn from the new values.
+     */
+    private void refreshThemeOnce() {
+        if (themeChecked) return;
+        themeChecked = true;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                Theme.refresh(getApplicationContext(), new Runnable() {
+                    @Override public void run() {
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() { render(false); }
+                        });
+                    }
+                });
+            }
+        }).start();
     }
 
     private boolean refreshed = false;

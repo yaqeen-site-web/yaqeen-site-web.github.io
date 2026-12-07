@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "bg": { "from": "#0B1B31", "to": "#02040A", "angle": 100 },
+  "vignette": "#99010408",
+  "lattice": "#12D9B45F",
+  "glow": { "core": "#66FFE9AE", "mid": "#33E8C170", "edge": "#14C79B3E", "radius": 0.42, "cx": 0.5, "cy": 0.2, "breath": 0.05 },
+  "wordmark": {
+    "angle": 100,
+    "stops": [
+      { "c": "#FFFDF2", "p": 0 },
+      { "c": "#FFF0C4", "p": 0.12 },
+      { "c": "#E9C879", "p": 0.3 },
+      { "c": "#B98A2E", "p": 0.52 },
+      { "c": "#5E3F0D", "p": 0.68 },
+      { "c": "#8A6520", "p": 0.84 },
+      { "c": "#F7E6B4", "p": 1 }
+    ],
+    "edge": "#C0FFFFFF",
+    "halo": "#8CF3D98B",
+    "haloRadius": 22,
+    "sweep": "#8CFFFDF5"
+  },
+  "tagline": { "top": "#FFF3D2", "bottom": "#C79B3E" },
+  "tagline2": { "color": "#DDBE78" },
+  "copy": { "tagline": "", "tagline2": "", "cta": "", "note": "" }
+}

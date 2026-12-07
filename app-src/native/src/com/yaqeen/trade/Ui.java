@@ -92,10 +92,11 @@ public final class Ui {
         ShimmerText t = new ShimmerText(c);
         t.setText("YAQEEN");
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        t.setTypeface(SERIF);
-        t.setLetterSpacing(0.16f);
+        t.setTypeface(Typeface.create(SERIF, Typeface.BOLD));
+        t.setLetterSpacing(0.15f);
         t.setGravity(Gravity.CENTER);
         t.setIncludeFontPadding(false);
+        t.setShadowLayer(0.1f, 0f, 0f, 0x00000000);
         return t;
     }
 
@@ -105,10 +106,11 @@ public final class Ui {
         t.setText("YAQEEN");
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
         t.setTextColor(GOLD);
-        t.setTypeface(SERIF);
-        t.setLetterSpacing(0.16f);
+        t.setTypeface(Typeface.create(SERIF, Typeface.BOLD));
+        t.setLetterSpacing(0.15f);
         t.setGravity(Gravity.CENTER);
         t.setIncludeFontPadding(false);
+        t.setShadowLayer(0.1f, 0f, 0f, 0x00000000);
         return t;
     }
 

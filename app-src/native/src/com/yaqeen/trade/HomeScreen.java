@@ -73,7 +73,7 @@ public final class HomeScreen {
     private View hero(boolean ar) {
         FrameLayout card = new FrameLayout(a);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{0xFF101C38, 0xFF0A0F1C});
+                new int[]{0xFF0F2044, 0xFF060A14});
         bg.setCornerRadius(Ui.dp(a, 20));
         bg.setStroke(Math.max(1, Ui.dp(a, 1)), Ui.LINE);
         card.setBackground(bg);
@@ -103,7 +103,7 @@ public final class HomeScreen {
         mark.setGravity(Gravity.CENTER);
         TextView d1 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
         TextView d2 = Ui.text(a, "\u25c6", 9, Ui.GOLD_D);
-        TextView word = Ui.shimmerWordmark(a, 27);
+        final TextView word = Ui.shimmerWordmark(a, 27);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wlp.setMarginStart(Ui.dp(a, 10));
@@ -113,7 +113,11 @@ public final class HomeScreen {
         mark.addView(d2);
         content.addView(mark);
 
-        TextView tag = Ui.label(a, Strings.t("tagline"), 13, Ui.GOLD_L, true);
+        TextView tag = new GoldText(a);
+        Theme theme = Theme.get(a);
+        tag.setText(theme.tagline.length() > 0 ? theme.tagline : Strings.t("tagline"));
+        tag.setTextSize(13.5f);
+        tag.setTypeface(Ui.SANS_B);
         tag.setGravity(Gravity.CENTER);
         tag.setLineSpacing(Ui.dp(a, 2), 1f);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
@@ -121,7 +125,7 @@ public final class HomeScreen {
         tlp.topMargin = Ui.dp(a, 12);
         content.addView(tag, tlp);
 
-        TextView tag2 = Ui.text(a, Strings.t("tagline2"), 12, Ui.TXT2);
+        TextView tag2 = Ui.label(a, theme.tagline2.length() > 0 ? theme.tagline2 : Strings.t("tagline2"), 12.5f, theme.tag2Color, true);
         tag2.setGravity(Gravity.CENTER);
         tag2.setLineSpacing(Ui.dp(a, 3), 1f);
         LinearLayout.LayoutParams t2lp = new LinearLayout.LayoutParams(
@@ -129,7 +133,8 @@ public final class HomeScreen {
         t2lp.topMargin = Ui.dp(a, 8);
         content.addView(tag2, t2lp);
 
-        TextView cta = Ui.pill(a, Strings.t("hero_cta"), 13, true);
+        TextView cta = Ui.pill(a, theme.ctaText != null && theme.ctaText.length() > 0
+                ? theme.ctaText : Strings.t("hero_cta"), 13, true);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = Ui.dp(a, 16);
@@ -140,12 +145,29 @@ public final class HomeScreen {
         });
         content.addView(cta, clp);
 
-        TextView note = Ui.text(a, Strings.t("hero_note"), 10.5f, Ui.MUTED);
+        TextView note = Ui.text(a, theme.noteText != null && theme.noteText.length() > 0
+                ? theme.noteText : Strings.t("hero_note"), 10.5f, Ui.MUTED);
         note.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = Ui.dp(a, 10);
         content.addView(note, nlp);
+
+        // the gold light is placed once the layout is known, so it sits exactly behind the wordmark
+        card.post(new Runnable() {
+            @Override public void run() {
+                if (word.getWidth() <= 0 || card.getWidth() <= 0) return;
+                int[] wl = new int[2];
+                int[] cl = new int[2];
+                word.getLocationInWindow(wl);
+                card.getLocationInWindow(cl);
+                float cx = (wl[0] - cl[0]) + word.getWidth() / 2f;
+                float cy = (wl[1] - cl[1]) + word.getHeight() / 2f;
+                Theme th = Theme.get(a);
+                motion.setGlowCentre(cx, cy,
+                        Math.max(card.getWidth() * th.glowRadius, word.getWidth() * 0.62f));
+            }
+        });
 
         // the site's ticker, mirrored: 74dp cards, 12dp gaps, 86dp band, same steady speed
         ProductStrip strip = new ProductStrip(a, cat.products, ar);

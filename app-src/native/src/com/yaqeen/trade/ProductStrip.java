@@ -23,12 +23,15 @@ public final class ProductStrip extends FrameLayout {
     private static final float SPEED_DP = 23.2f;
     private static final int CARD_DP = 74;
     private static final int GAP_DP = 12;
-    private static final int COPIES = 2;
 
     private final LinearLayout track;
+    private final MainActivity activity;
+    private final List<Model.Product> products;
+    private final boolean arabic;
     private long startNs;
     private boolean running;
-    private int setWidth;
+    private int setWidth;      // one full repeat of the card set, in px
+    private int builtFor = -1; // band width the track was built for
 
     private final Runnable tick = new Runnable() {
         @Override public void run() { step(); postOnAnimation(this); }
@@ -47,10 +50,44 @@ public final class ProductStrip extends FrameLayout {
         addView(track, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        int n = Math.min(items.size(), 14);
-        for (int copy = 0; copy < COPIES; copy++) {
-            for (int i = 0; i < n; i++) track.addView(card(a, items.get(i), arabic, i == 0 && copy == 0));
+        this.activity = a;
+        this.products = items;
+        this.arabic = arabic;
+    }
+
+    /**
+     * The track is measured unconstrained so every card lays out at its full width; without this
+     * the LinearLayout is clamped to the band and slides its own right edge into view, which is
+     * the empty dark strip that showed up in 2.10.
+     */
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        int band = MeasureSpec.getSize(widthSpec);
+        int h = MeasureSpec.getSize(heightSpec);
+        if (band > 0 && Math.abs(band - builtFor) > 1) build(band);
+        track.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
+                MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
+        setMeasuredDimension(band, h);
+    }
+
+    /**
+     * Fills the band at every frame: the set is repeated until one repeat is wider than the band
+     * plus one card, then one more copy follows it. So the track always holds at least
+     * setWidth + band + one card of cards, and the wrap can never expose empty space.
+     */
+    private void build(int band) {
+        track.removeAllViews();
+        int n = Math.min(products.size(), 14);
+        if (n <= 0) { setWidth = 0; builtFor = band; return; }
+        int cardPx = Ui.dp(activity, CARD_DP), gapPx = Ui.dp(activity, GAP_DP);
+        int baseW = n * (cardPx + gapPx);
+        int reps = 1;
+        while (reps * baseW < band + cardPx + gapPx) reps++;
+        for (int r = 0; r < reps + 1; r++) {
+            for (int i = 0; i < n; i++) track.addView(card(activity, products.get(i), arabic, r == 0 && i == 0));
         }
+        setWidth = reps * baseW;
+        builtFor = band;
+        startNs = System.nanoTime();
     }
 
     private View card(final MainActivity a, final Model.Product p, final boolean ar, boolean first) {
@@ -105,14 +142,7 @@ public final class ProductStrip extends FrameLayout {
 
     private void step() {
         if (!running) return;
-        if (setWidth <= 0) {
-            int n = track.getChildCount() / COPIES;
-            if (n <= 0) return;
-            int w = 0;
-            for (int i = 0; i < n; i++) w += track.getChildAt(i).getWidth() + Ui.dp(getContext(), GAP_DP);
-            if (w <= 0) return;
-            setWidth = w;
-        }
+        if (setWidth <= 0) return;
         float elapsed = (System.nanoTime() - startNs) / 1e9f;
         float speed = Ui.dp(getContext(), SPEED_DP);
         track.setTranslationX(-((elapsed * speed) % setWidth));

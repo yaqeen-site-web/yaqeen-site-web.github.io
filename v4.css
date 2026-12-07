@@ -84,3 +84,32 @@ section:not(.hero){padding:60px 6vw}
   radial-gradient(120% 88% at 50% -10%, #16345a 0%, #0c1c38 42%, #05080f 100%) !important}
 .hero::before{background:radial-gradient(470px circle at var(--mx,50%) var(--my,40%), #d9b45f3d, transparent 62%) !important}
 .hero .mark b{filter:drop-shadow(0 0 20px #f6dd9673) drop-shadow(0 0 54px #d9b45f59) !important}
+
+/* Hero 2.7: theme-driven. Every colour below comes from app/theme.json via js/theme.js,
+   the same document the Android app reads, so the two cannot drift. */
+.hero{background:
+  radial-gradient(120% 92% at 50% 46%, transparent 48%, var(--hero-vignette, #99010408) 100%),
+  repeating-linear-gradient(45deg, var(--hero-lattice, rgba(217,180,95,.07)) 0 1px, transparent 1px 44px),
+  repeating-linear-gradient(-45deg, var(--hero-lattice, rgba(217,180,95,.07)) 0 1px, transparent 1px 44px),
+  linear-gradient(var(--hero-bg-angle, 100deg), var(--hero-bg-from, #0B1B31), var(--hero-bg-to, #02040A)) !important}
+.hero::before{
+  inset:auto !important;
+  width:var(--glow-size, 42vmax) !important;height:var(--glow-size, 42vmax) !important;
+  left:calc(var(--glow-x, 50%) - var(--glow-size, 42vmax) / 2) !important;
+  top:calc(var(--glow-y, 20%) - var(--glow-size, 42vmax) / 2) !important;
+  transform:none !important;
+  background:radial-gradient(closest-side,
+    var(--glow-core, #66FFE9AE) 0%,
+    var(--glow-mid, #33E8C170) 38%,
+    var(--glow-edge, #14C79B3E) 62%,
+    transparent 78%) !important}
+.hero .mark b{
+  background:var(--mark-grad, linear-gradient(100deg,#FFFDF2,#B98A2E,#5E3F0D,#F7E6B4)) !important;
+  background-size:250% 100% !important;
+  filter:drop-shadow(0 0 10px var(--mark-halo, #8CF3D98B)) !important}
+.hero h1{
+  background:linear-gradient(180deg, var(--tag-top, #FFF3D2), var(--tag-bottom, #C79B3E)) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important;
+  font-weight:800 !important}
+.hero p{color:var(--tag2, #DDBE78) !important;font-weight:600}
