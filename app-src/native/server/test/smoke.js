@@ -11,7 +11,7 @@ process.env.CATALOG_URL = 'none'; // tests read the local file, no network
 process.env.ADMIN_PASSWORD = 'test-password-123';
 process.env.ADMIN_TOTP_SECRET = '';
 
-const { app, purge } = require('../src/server.js');
+const { app, db, purge } = require('../src/server.js');
 
 let pass = 0, fail = 0;
 function check(name, ok, extra) {
@@ -101,6 +101,43 @@ function check(name, ok, extra) {
 
   const noAdmin = await call('GET', '/admin/threads');
   check('admin routes need a session', noAdmin.status === 401);
+
+  // ---- human takeover -------------------------------------------------------------------
+  const listAfterReply = await call('GET', '/admin/threads', undefined, login.json.token);
+  check('answering takes the thread over: admin list shows human mode',
+    listAfterReply.json.threads[0].human_mode === 1 && listAfterReply.json.threads[0].human_since > 0);
+
+  const botBefore = (await call('GET', '/threads/' + th.json.threadId + '/messages', undefined, th.json.token))
+    .json.messages.filter(m => m.author === 'bot').length;
+
+  const inHuman = await call('POST', '/threads/' + th.json.threadId + '/messages',
+    { body: 'طب في ضمان؟', lang: 'ar' }, th.json.token);
+  check('in human mode the bot does not answer', inHuman.status === 200 && inHuman.json.bot === false && inHuman.json.human === true);
+
+  const stored = (await call('GET', '/threads/' + th.json.threadId + '/messages', undefined, th.json.token)).json.messages;
+  check('the customer message is still stored for the admin', stored.some(m => m.body === 'طب في ضمان؟' && m.author === 'customer'));
+  check('no bot message is added while a human has the thread',
+    stored.filter(m => m.author === 'bot').length === botBefore);
+
+  const release = await call('POST', '/admin/threads/' + th.json.threadId + '/takeover',
+    { on: false }, login.json.token);
+  check('admin can hand the thread back to the bot', release.status === 200 && release.json.human === false);
+
+  const backToBot = await call('POST', '/threads/' + th.json.threadId + '/messages',
+    { body: 'عايز كابل تاني', lang: 'ar' }, th.json.token);
+  check('after handover the bot answers again', backToBot.status === 200 && backToBot.json.bot === true);
+
+  await call('POST', '/admin/threads/' + th.json.threadId + '/takeover', { on: true }, login.json.token);
+  const quiet = await call('POST', '/threads/' + th.json.threadId + '/messages',
+    { body: 'الطلب وصل؟', lang: 'ar' }, th.json.token);
+  check('takeover by hand also silences the bot', quiet.json.bot === false && quiet.json.human === true);
+
+  // An idle thread (no human message for longer than HUMAN_IDLE_HOURS) goes back to the bot.
+  db.prepare('UPDATE threads SET human_last = ? WHERE id = ?')
+    .run(Date.now() - 7 * 3600 * 1000, th.json.threadId);
+  const idle = await call('POST', '/threads/' + th.json.threadId + '/messages',
+    { body: 'لو سمحت رد', lang: 'ar' }, th.json.token);
+  check('after the idle window the bot resumes on its own', idle.json.bot === true);
 
   const purgeRes = purge();
   check('retention purge runs and returns a cutoff', typeof purgeRes === 'number' && purgeRes < Date.now());

@@ -48,7 +48,24 @@ function openDb(path) {
       expires INTEGER NOT NULL
     );
   `);
+
+  // Older databases were created before human takeover existed; add the columns in place
+  // instead of asking anyone to migrate by hand.
+  addColumn(db, 'threads', 'human_mode', 'human_mode INTEGER NOT NULL DEFAULT 0');
+  addColumn(db, 'threads', 'human_since', 'human_since INTEGER NOT NULL DEFAULT 0');
+  addColumn(db, 'threads', 'human_last', 'human_last INTEGER NOT NULL DEFAULT 0');
+
   return db;
+}
+
+function addColumn(db, table, name, ddl) {
+  try {
+    const cols = db.prepare("SELECT name FROM pragma_table_info('" + table + "')").all();
+    if (cols.some(c => c.name === name)) return;
+    db.exec('ALTER TABLE ' + table + ' ADD COLUMN ' + ddl);
+  } catch (e) {
+    // A database that cannot be altered still works for everything except the new column.
+  }
 }
 
 module.exports = { openDb };

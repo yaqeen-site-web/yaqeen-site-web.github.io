@@ -11,7 +11,8 @@
  *   POST /admin/login                   {password, code?} -> {token}
  *   GET  /admin/threads                 admin
  *   GET  /admin/threads/:id/messages    admin
- *   POST /admin/threads/:id/reply       admin, {body}
+ *   POST /admin/threads/:id/reply       admin, {body}  (switches the thread to human mode)
+ *   POST /admin/threads/:id/takeover    admin, {on}    end or start human takeover by hand
  *   POST /admin/retention               admin: delete messages older than RETENTION_DAYS
  *
  * Nothing here logs a message body, a phone number or a password.
@@ -23,6 +24,7 @@ const Fastify = require('fastify');
 const { openDb } = require('./db');
 const { newToken, sha256, verifyPassword, verifyTotp, hashPassword } = require('./auth');
 const bot = require('./bot');
+const llm = require('./llm');
 
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -31,6 +33,8 @@ const CATALOG_PATH = process.env.CATALOG_PATH || path.join(__dirname, '..', '..'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_TOTP_SECRET = process.env.ADMIN_TOTP_SECRET || '';
 const RETENTION_DAYS = Number(process.env.RETENTION_DAYS || 365);
+// How long a thread stays with a human before the bot may answer again on its own.
+const HUMAN_IDLE_HOURS = Number(process.env.HUMAN_IDLE_HOURS || 6);
 const VERSION = '0.1.0';
 const ADMIN_SESSION_HOURS = 12;
 
@@ -53,7 +57,8 @@ const q = {
   messagesOf: db.prepare('SELECT id, author, body, ts FROM messages WHERE thread = ? ORDER BY ts ASC LIMIT 500'),
   recentFromAdmin: db.prepare("SELECT COUNT(*) AS n FROM messages WHERE thread = ? AND author = 'admin' AND ts > ?"),
   insertOrder: db.prepare('INSERT INTO orders (id, thread, phone, name, body, ts) VALUES (?,?,?,?,?,?)'),
-  threads: db.prepare('SELECT id, phone, name, last FROM threads ORDER BY last DESC LIMIT 200'),
+  threads: db.prepare('SELECT id, phone, name, last, human_mode, human_since FROM threads ORDER BY last DESC LIMIT 200'),
+  setHuman: db.prepare('UPDATE threads SET human_mode = ?, human_since = ?, human_last = ? WHERE id = ?'),
   insertSession: db.prepare('INSERT INTO admin_sessions (hash, created, expires) VALUES (?,?,?)'),
   sessionByHash: db.prepare('SELECT * FROM admin_sessions WHERE hash = ?'),
   purgeMessages: db.prepare('DELETE FROM messages WHERE ts < ?'),
@@ -252,9 +257,32 @@ app.post('/threads/:id/messages', { preHandler: customerThread }, async (req, re
   q.insertMessage.run(id(), req.thread.id, 'customer', body, t);
   q.touchThread.run(t, req.thread.id);
 
+  // Human takeover. Once a human has answered in this thread the bot stays out of it: the
+  // message is stored and shown to the admin, but nothing is generated. The bot comes back
+  // only when the admin hands the thread back, or after HUMAN_IDLE_HOURS with no human
+  // message at all in the thread.
+  if (req.thread.human_mode) {
+    const idleMs = HUMAN_IDLE_HOURS * 3600 * 1000;
+    if (t - (req.thread.human_last || 0) > idleMs) {
+      q.setHuman.run(0, 0, 0, req.thread.id);
+    } else {
+      return { ok: true, bot: false, human: true };
+    }
+  }
+
   // The bot answers when it is confident. Otherwise the customer hears from a human once,
   // not on every message.
-  const a = bot.answer(body, readCatalog(), req.body && req.body.lang);
+  // A language model answers when it is switched on and healthy; the rules engine answers
+  // whenever it is off, slow, rate-limited or broken. No customer is ever left without a reply.
+  // The rules engine runs first for the things that must not be left to a model: refunds,
+  // complaints and anything it is not sure about go to a human, and a model never overrides that.
+  const rules = bot.answer(body, readCatalog(), req.body && req.body.lang);
+  let a = rules;
+  if (llm.enabled() && !rules.human && rules.kind !== 'none') {
+    const r = await llm.reply(body, readCatalog(), req.body && req.body.lang);
+    if (r.ok) a = { reply: r.reply, kind: 'llm', productIds: [], human: false };
+    else app.log.warn({ err: r.error, ms: r.ms }, 'llm fallback to rules');
+  }
   if (a.reply) q.insertMessage.run(id(), req.thread.id, 'bot', a.reply, now());
   const needsHuman = a.kind === 'none' || a.human === true;
   if (!needsHuman) return { ok: true, bot: true };
@@ -320,9 +348,25 @@ app.post('/admin/threads/:id/reply', { preHandler: adminOnly }, async (req, repl
   if (!thread) return reply.code(404).send({ error: 'not_found' });
   const body = clean(req.body && req.body.body, 1000);
   if (!body) return reply.code(400).send({ error: 'empty' });
-  q.insertMessage.run(id(), thread.id, 'admin', body, now());
-  q.touchThread.run(now(), thread.id);
-  return { ok: true };
+  const t = now();
+  q.insertMessage.run(id(), thread.id, 'admin', body, t);
+  q.touchThread.run(t, thread.id);
+  // Answering here takes the thread over: from now on the bot does not answer it.
+  q.setHuman.run(1, thread.human_mode ? (thread.human_since || t) : t, t, thread.id);
+  return { ok: true, human: true };
+});
+
+app.post('/admin/threads/:id/takeover', { preHandler: adminOnly }, async (req, reply) => {
+  const thread = q.threadById.get(req.params.id);
+  if (!thread) return reply.code(404).send({ error: 'not_found' });
+  const on = !(req.body && req.body.on === false);
+  const t = now();
+  if (on) {
+    q.setHuman.run(1, t, t, thread.id);
+    return { ok: true, human: true, since: t };
+  }
+  q.setHuman.run(0, 0, 0, thread.id);
+  return { ok: true, human: false };
 });
 
 function purge() {
