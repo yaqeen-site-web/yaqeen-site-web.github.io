@@ -1,8 +1,20 @@
 /* Hero theme: the same document the app reads (app/theme.json), applied as CSS variables. */
 (function () {
   var url = 'app/theme.json?v=1';
+  // The document stores colours as AARRGGBB (the Android order). CSS reads 8-digit hex as
+  // RRGGBBAA, which would turn a gold with alpha into green, so convert before setting.
+  function css(v) {
+    if (typeof v !== 'string') return v;
+    var s = v.replace('#', '');
+    if (s.length !== 8) return v;
+    var a = parseInt(s.slice(0, 2), 16) / 255;
+    var r = parseInt(s.slice(2, 4), 16), g = parseInt(s.slice(4, 6), 16), b = parseInt(s.slice(6, 8), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (Math.round(a * 1000) / 1000) + ')';
+  }
   function set(name, v) {
-    if (v !== null && v !== undefined && v !== '') document.documentElement.style.setProperty(name, v);
+    if (v !== null && v !== undefined && v !== '') {
+      document.documentElement.style.setProperty(name, typeof v === 'string' ? css(v) : v);
+    }
   }
   function grad(stops, angle) {
     return 'linear-gradient(' + (angle || 100) + 'deg,' +
