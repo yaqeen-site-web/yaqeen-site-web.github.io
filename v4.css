@@ -75,3 +75,12 @@ section:not(.hero){padding:60px 6vw}
   color:#f3d98b;background:rgba(6,10,20,.72);border-radius:5px;
   text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+
+/* Hero 2.6: richer surface, heavier gold lockup. Matches the app's hero. */
+.hero{background:
+  radial-gradient(115% 92% at 50% 45%, rgba(0,0,0,0) 50%, rgba(2,6,13,.62) 100%),
+  repeating-linear-gradient(45deg, rgba(217,180,95,.055) 0 1px, transparent 1px 44px),
+  repeating-linear-gradient(-45deg, rgba(217,180,95,.055) 0 1px, transparent 1px 44px),
+  radial-gradient(120% 88% at 50% -10%, #16345a 0%, #0c1c38 42%, #05080f 100%) !important}
+.hero::before{background:radial-gradient(470px circle at var(--mx,50%) var(--my,40%), #d9b45f3d, transparent 62%) !important}
+.hero .mark b{filter:drop-shadow(0 0 20px #f6dd9673) drop-shadow(0 0 54px #d9b45f59) !important}
