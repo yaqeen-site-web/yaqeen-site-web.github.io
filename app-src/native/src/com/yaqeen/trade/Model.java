@@ -56,7 +56,21 @@ public final class Model {
             return sizeIdx >= 0 && sizeIdx < sizes.size() ? sizes.get(sizeIdx).name(arabic) : "";
         }
         public String desc(boolean arabic) { return arabic ? descAr : descEn; }
-        public String unit(boolean arabic) { return arabic ? unitAr : unitEn; }
+        public String unit(boolean arabic) { return unitFor(1, arabic); }
+
+        /**
+         * The unit written the way the number needs it: "20 قطعة", "10 قطع", "1 قطعة".
+         * The catalogue stores both forms as "قطعة|قطع", so the raw value is never shown.
+         */
+        public String unitFor(int n, boolean arabic) {
+            String raw = arabic ? unitAr : unitEn;
+            String[] parts = raw.split("\\|");
+            String one = parts[0].trim();
+            String many = parts.length > 1 ? parts[1].trim() : one;
+            if (!arabic) return n == 1 ? one : many;
+            if (n >= 3 && n <= 10) return many;
+            return one;
+        }
     }
 
     public int version;

@@ -255,15 +255,16 @@ app.post('/threads/:id/messages', { preHandler: customerThread }, async (req, re
   // The bot answers when it is confident. Otherwise the customer hears from a human once,
   // not on every message.
   const a = bot.answer(body, readCatalog(), req.body && req.body.lang);
-  if (a.kind !== 'none' && a.reply) {
-    q.insertMessage.run(id(), req.thread.id, 'bot', a.reply, now());
-    return { ok: true, bot: true };
-  }
+  if (a.reply) q.insertMessage.run(id(), req.thread.id, 'bot', a.reply, now());
+  const needsHuman = a.kind === 'none' || a.human === true;
+  if (!needsHuman) return { ok: true, bot: true };
   const recentAdmin = q.recentFromAdmin.get(req.thread.id, t - 24 * 3600 * 1000).n;
   const lastPing = req.thread.human_ping || 0;
   if (recentAdmin === 0 && t - lastPing > 3600 * 1000) {
-    q.insertMessage.run(id(), req.thread.id, 'bot',
-      'استلمنا رسالتك وهنرد عليك في أقرب وقت. لو مستعجل، ابعت لنا على واتساب.', now());
+    if (!a.reply) {
+      q.insertMessage.run(id(), req.thread.id, 'bot',
+        'استلمنا رسالتك وهنرد عليك في أقرب وقت. لو مستعجل، ابعت لنا على واتساب.', now());
+    }
     q.pingThread.run(t, req.thread.id);
   }
   return { ok: true, bot: false };

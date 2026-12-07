@@ -308,7 +308,7 @@ public final class CartScreen {
             String sz = pr.sizeName(idx, ar);
             sb.append(i++).append(") ").append(pr.name(ar));
             if (!sz.isEmpty()) sb.append(" — ").append(sz);
-            sb.append(" — ").append(e.getValue()).append(" ").append(pr.unit(ar));
+            sb.append(" — ").append(e.getValue()).append(" ").append(pr.unitFor(e.getValue(), ar));
             int unit = pr.priceFor(idx);
             if (unit > 0) sb.append(" — ").append(unit).append(" ").append(Strings.t("egp"));
             sb.append("\n");

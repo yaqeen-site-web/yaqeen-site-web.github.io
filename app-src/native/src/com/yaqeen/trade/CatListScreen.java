@@ -49,7 +49,7 @@ public final class CatListScreen {
         LinearLayout titles = new LinearLayout(a);
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.addView(Ui.label(a, c == null ? "" : c.name(ar), 16, Ui.TXT, true));
-        TextView cnt = Ui.text(a, items.size() + " " + Strings.t("items_count"), 11, Ui.MUTED);
+        TextView cnt = Ui.text(a, Strings.items(items.size()), 11, Ui.MUTED);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = Ui.dp(a, 3);

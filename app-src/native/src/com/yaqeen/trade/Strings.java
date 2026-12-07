@@ -2,7 +2,13 @@ package com.yaqeen.trade;
 
 import java.util.HashMap;
 
-/** All user-facing copy, Arabic (default) and English. */
+/**
+ * All user-facing copy, Arabic (default) and English.
+ *
+ * House style for the Arabic: professional retail Arabic (the register Egyptian B2B shops and
+ * marketplaces use), one term per concept, Western digits, Arabic comma "،", and no phrase that
+ * repeats a word. Terms: السلة = cart, الطلب = order, القسم = section, المنتج = product.
+ */
 public final class Strings {
     private static final HashMap<String, String> AR = new HashMap<>();
     private static final HashMap<String, String> EN = new HashMap<>();
@@ -11,18 +17,18 @@ public final class Strings {
 
     static {
         put("app", "يقين", "Yaqeen");
-        put("tagline", "شركة يقين للبيع بالجملة للمحلات والشركات", "Yaqeen — wholesale for shops and companies");
-        put("tagline2", "كل ما تحتاجونه من قطع الغيار والإلكترونيات وإكسسوارات الموبايل واللابتوب.",
-             "Everything you need in spare parts, electronics and mobile & laptop accessories.");
+        put("tagline", "شركة يقين للبيع بالجملة للمحلات والشركات", "Yaqeen — wholesale supplier to shops and companies");
+        put("tagline2", "قطع غيار وإلكترونيات وإكسسوارات موبايل ولابتوب بأسعار الجملة.",
+             "Spare parts, electronics, and mobile and laptop accessories at wholesale prices.");
         put("hero_cta", "اطلب الآن", "Order now");
-        put("hero_note", "أسعار الجملة وعروض خاصة عبر واتساب", "Wholesale prices and special offers on WhatsApp");
+        put("hero_note", "أسعار الجملة والعروض الخاصة عبر واتساب", "Wholesale prices and special offers on WhatsApp");
 
         put("tab_home", "الرئيسية", "Home");
         put("tab_cats", "الأقسام", "Sections");
         put("tab_cart", "السلة", "Cart");
         put("tab_contact", "تواصل", "Contact");
 
-        put("search_hint", "ابحث عن منتج أو ماركة", "Search products or brands");
+        put("search_hint", "ابحث عن منتج أو ماركة", "Search for a product or brand");
         put("all", "الكل", "All");
         put("products", "المنتجات", "Products");
         put("results", "نتائج البحث", "Search results");
@@ -30,13 +36,13 @@ public final class Strings {
         put("items_count", "منتج", "items");
 
         put("sections_title", "الأقسام", "Sections");
-        put("sections_sub", "اختر القسم لعرض منتجاته", "Pick a section to see its products");
+        put("sections_sub", "اختر القسم لعرض منتجاته", "Choose a section to see its products");
         put("products_in", "منتجات قسم", "Products in");
 
         put("add_to_cart", "أضف إلى السلة", "Add to cart");
         put("added", "تمت الإضافة إلى السلة", "Added to cart");
         put("qty", "الكمية", "Quantity");
-        put("min_order", "أقل كمية للطلب", "Minimum order");
+        put("min_order", "الحد الأدنى للطلب", "Minimum order");
         put("unit", "الوحدة", "Unit");
         put("brand", "الماركة", "Brand");
         put("details", "التفاصيل", "Details");
@@ -44,60 +50,66 @@ public final class Strings {
         put("price_soon", "السعر قريباً", "Price coming soon");
         put("egp", "ج.م", "EGP");
         put("sizes", "المقاسات", "Sizes");
-        put("err_address", "اكتب عنوان التوصيل", "Enter the delivery address");
+        put("err_address", "أدخل عنوان التوصيل", "Enter the delivery address");
 
-        put("cart_title", "سلة الطلبات", "Your cart");
+        put("cart_title", "السلة", "Cart");
         put("cart_empty", "السلة فارغة", "Your cart is empty");
-        put("cart_empty_sub", "تصفح المنتجات وأضف ما تحتاجه", "Browse the products and add what you need");
-        put("browse", "تصفح المنتجات", "Browse products");
+        put("cart_empty_sub", "تصفّح المنتجات وأضف ما تحتاجه", "Browse the products and add what you need");
+        put("browse", "تصفّح المنتجات", "Browse products");
         put("remove", "حذف", "Remove");
-        put("checkout", "بيانات الطلب", "Order details");
+        put("checkout", "متابعة الطلب", "Continue order");
         put("name", "الاسم", "Name");
         put("phone", "رقم الموبايل", "Phone number");
         put("address", "العنوان", "Address");
         put("notes", "ملاحظات (اختياري)", "Notes (optional)");
-        put("send_wa", "أرسل الطلب على واتساب", "Send order on WhatsApp");
+        put("send_wa", "أرسل الطلب عبر واتساب", "Send the order on WhatsApp");
         put("send_note", "سيُفتح واتساب برسالة الطلب جاهزة للإرسال. لا يوجد دفع داخل التطبيق.",
-             "WhatsApp opens with the order ready to send. No payment in the app.");
-        put("err_name", "اكتب الاسم", "Enter your name");
-        put("err_phone", "اكتب رقم موبايل صحيح", "Enter a valid phone number");
-        put("err_cart", "أضف منتجات للسلة أولاً", "Add products to the cart first");
-        put("no_wa", "واتساب غير مثبت على الجهاز", "WhatsApp is not installed");
+             "WhatsApp opens with the order ready to send. There is no payment inside the app.");
+        put("err_name", "أدخل الاسم", "Enter your name");
+        put("err_phone", "أدخل رقم موبايل صحيح", "Enter a valid phone number");
+        put("err_cart", "أضف منتجات إلى السلة أولاً", "Add products to the cart first");
+        put("no_wa", "تطبيق واتساب غير مثبت على هذا الجهاز", "WhatsApp is not installed on this device");
         put("wa_fallback", "تعذر فتح واتساب. رقمنا: 201273474911", "Could not open WhatsApp. Our number: 201273474911");
 
         put("contact_title", "تواصل معنا", "Contact us");
         put("about", "عن يقين", "About Yaqeen");
-        put("about_body", "شركة يقين للبيع بالجملة للمحلات والشركات. نوفر قطع الغيار والإلكترونيات وإكسسوارات الموبايل واللابتوب بأسعار الجملة، مع توصيل لكل المحافظات.",
-             "Yaqeen supplies shops and companies wholesale: spare parts, electronics and mobile & laptop accessories at wholesale prices, delivered nationwide.");
+        put("about_body", "شركة يقين للبيع بالجملة للمحلات والشركات. نوفر قطع الغيار والإلكترونيات وإكسسوارات الموبايل واللابتوب بأسعار الجملة، مع التوصيل إلى جميع المحافظات.",
+             "Yaqeen supplies shops and companies wholesale: spare parts, electronics, and mobile and laptop accessories at wholesale prices, delivered to all governorates.");
         put("wa_chat", "محادثة واتساب", "Chat on WhatsApp");
-        put("chat_btn", "الشات مع يقين", "Chat with Yaqeen");
+        put("chat_btn", "المحادثة مع يقين", "Chat with Yaqeen");
         put("contact_info", "بيانات التواصل", "Contact details");
+
         put("admin_link", "الإدارة", "Admin");
-        put("admin_title", "إدارة الشات", "Chat admin");
-        put("admin_password", "كلمة السر", "Password");
-        put("admin_code", "كود الأوتنتيكيتور (لو مفعّل)", "Authenticator code (if set)");
-        put("admin_login", "دخول", "Sign in");
-        put("admin_logout", "خروج", "Sign out");
-        put("admin_bad", "كلمة السر غلط", "Wrong password");
-        put("admin_off", "الإدارة مقفولة على السيرفر", "Admin is not set up on the server yet");
-        put("admin_expired", "الجلسة خلصت، ادخل تاني", "Session expired, sign in again");
-        put("admin_loading", "بنجيب المحادثات…", "Loading threads…");
-        put("admin_empty", "مفيش محادثات لسه.", "No threads yet.");
-        put("admin_reply_hint", "اكتب الرد…", "Write a reply…");
+        put("admin_title", "إدارة المحادثات", "Chat admin");
+        put("admin_password", "كلمة المرور", "Password");
+        put("admin_code", "رمز المصادقة (إن كان مفعّلاً)", "Authenticator code (if enabled)");
+        put("admin_login", "تسجيل الدخول", "Sign in");
+        put("admin_logout", "تسجيل الخروج", "Sign out");
+        put("admin_bad", "كلمة المرور غير صحيحة", "Wrong password");
+        put("admin_off", "لوحة الإدارة غير مفعّلة على الخادم", "Admin is not set up on the server yet");
+        put("admin_expired", "انتهت الجلسة، سجّل الدخول من جديد", "Session expired, sign in again");
+        put("admin_loading", "جارٍ تحميل المحادثات", "Loading threads");
+        put("admin_empty", "لا توجد محادثات حتى الآن", "No threads yet");
+        put("admin_reply_hint", "اكتب الرد", "Write a reply");
         put("admin_delete", "حذف المحادثة", "Delete thread");
-        put("chat_title", "الشات مع يقين", "Chat with Yaqeen");
-        put("chat_intro", "اسأل عن أي منتج أو سعر وهنرد عليك هنا. الشات محتاج نت.", "Ask about any product or price and we answer here. Needs a connection.");
-        put("chat_name", "اسمك", "Your name");
+        put("admin_back_list", "‹ كل المحادثات", "‹ All threads");
+
+        put("chat_title", "المحادثة مع يقين", "Chat with Yaqeen");
+        put("chat_intro", "اسأل عن أي منتج أو سعر، وسنرد عليك هنا. تحتاج المحادثة إلى اتصال بالإنترنت.",
+             "Ask about any product or price and we answer here. A connection is needed.");
+        put("chat_name", "الاسم", "Your name");
         put("chat_phone", "رقم الموبايل", "Phone number");
-        put("chat_start", "ابدأ الشات", "Start chat");
+        put("chat_start", "ابدأ المحادثة", "Start chat");
         put("chat_send", "إرسال", "Send");
-        put("chat_hint", "اكتب رسالتك…", "Type a message…");
-        put("chat_sending", "بيتبعت…", "Sending…");
-        put("chat_offline", "مفيش نت دلوقتي. رسالتك محفوظة وهتتبعت لوحدها أول ما النت يرجع.", "No connection. Your message is saved and will send itself when the network is back.");
-        put("chat_empty", "ابعت أول رسالة.", "Send the first message.");
-        put("chat_bad_phone", "اكتب رقم موبايل صح", "Enter a valid phone number");
-        put("chat_bad_name", "اكتب اسمك", "Enter your name");
-        put("chat_wait", "بنجهز الشات…", "Setting up…");
+        put("chat_hint", "اكتب رسالتك", "Type your message");
+        put("chat_sending", "جارٍ الإرسال", "Sending");
+        put("chat_offline", "لا يوجد اتصال بالإنترنت. رسالتك محفوظة وستُرسل تلقائياً عند عودة الاتصال.",
+             "No connection. Your message is saved and will send itself when the network returns.");
+        put("chat_empty", "أرسل أول رسالة.", "Send the first message.");
+        put("chat_bad_phone", "أدخل رقم موبايل صحيح", "Enter a valid phone number");
+        put("chat_bad_name", "أدخل اسمك", "Enter your name");
+        put("chat_wait", "جارٍ تجهيز المحادثة", "Setting up");
+
         put("language", "اللغة", "Language");
         put("arabic", "العربية", "العربية");
         put("english", "English", "English");
@@ -118,5 +130,14 @@ public final class Strings {
         HashMap<String, String> m = Store.get().isArabic() ? AR : EN;
         String v = m.get(key);
         return v != null ? v : key;
+    }
+
+    /** Counts that read correctly in Arabic: 1 منتج واحد · 2 منتجان · 5 منتجات · 25 منتجاً. */
+    public static String items(int n) {
+        if (!Store.get().isArabic()) return n + (n == 1 ? " item" : " items");
+        if (n == 1) return "منتج واحد";
+        if (n == 2) return "منتجان";
+        if (n >= 3 && n <= 10) return n + " منتجات";
+        return n + " منتجاً";
     }
 }

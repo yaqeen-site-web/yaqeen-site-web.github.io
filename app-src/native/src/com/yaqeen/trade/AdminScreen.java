@@ -24,8 +24,6 @@ public final class AdminScreen {
     private final ChatStore cs;
     private LinearLayout body;
     private TextView status;
-    private String openThread;
-    private String openName;
 
     public AdminScreen(MainActivity a) { this.a = a; this.cs = new ChatStore(a); }
 
@@ -71,7 +69,7 @@ public final class AdminScreen {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (cs.adminToken() == null) buildLogin();
-        else if (openThread != null) buildThread();
+        else if (cs.adminThread() != null) buildThread();
         else buildList();
         return col;
     }
@@ -186,7 +184,8 @@ public final class AdminScreen {
                             rlp.topMargin = Ui.dp(a, 8);
                             row.setOnClickListener(new View.OnClickListener() {
                                 @Override public void onClick(View v) {
-                                    openThread = id; openName = name; a.rebuild();
+                                    cs.setAdminThread(id, name);
+                                    a.rebuild();
                                 }
                             });
                             body.addView(row, rlp);
@@ -200,7 +199,13 @@ public final class AdminScreen {
     // ----------------------------------------------------------------- thread
 
     private void buildThread() {
-        body.addView(Ui.label(a, openName == null ? "" : openName, 14, Ui.GOLD_L, true));
+        TextView backList = Ui.text(a, Strings.t("admin_back_list"), 11, Ui.GOLD);
+        backList.setPadding(0, 0, 0, Ui.dp(a, 8));
+        backList.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { cs.setAdminThread(null, null); a.rebuild(); }
+        });
+        body.addView(backList);
+        body.addView(Ui.label(a, cs.adminThreadName(), 14, Ui.GOLD_L, true));
         final LinearLayout feed = new LinearLayout(a);
         feed.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
@@ -236,7 +241,7 @@ public final class AdminScreen {
                 reply.setText("");
                 new Thread(new Runnable() {
                     @Override public void run() {
-                        final ChatApi.Reply r = ChatApi.adminReply(cs.adminToken(), openThread, text);
+                        final ChatApi.Reply r = ChatApi.adminReply(cs.adminToken(), cs.adminThread(), text);
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
                                 if (!r.ok()) a.toast(Strings.t("chat_offline"));
@@ -250,7 +255,7 @@ public final class AdminScreen {
 
         new Thread(new Runnable() {
             @Override public void run() {
-                final ChatApi.Reply r = ChatApi.adminMessages(cs.adminToken(), openThread);
+                final ChatApi.Reply r = ChatApi.adminMessages(cs.adminToken(), cs.adminThread());
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
                         feed.removeAllViews();

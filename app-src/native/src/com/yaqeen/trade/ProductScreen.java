@@ -150,8 +150,8 @@ public final class ProductScreen {
         LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         flp.topMargin = Ui.dp(a, 16);
-        facts.addView(factRow(Strings.t("unit"), p.unit(ar)));
-        facts.addView(factRow(Strings.t("min_order"), String.valueOf(p.min)));
+        // "الحد الأدنى للطلب: 20 قطعة" — the number and the unit once, nothing repeated
+        facts.addView(factRow(Strings.t("min_order"), p.min + " " + p.unitFor(p.min, ar)));
         if (!TextUtils.isEmpty(p.brand)) facts.addView(factRow(Strings.t("brand"), p.brand));
         body.addView(facts, flp);
 

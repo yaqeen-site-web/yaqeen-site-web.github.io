@@ -17,11 +17,21 @@ public final class ChatStore {
 
     public String threadId() { return p.getString("threadId", null); }
 
+    /** Which thread the admin has open. Kept here because the screen is rebuilt on every tap. */
+    public String adminThread() { return p.getString("adminThread", null); }
+
+    public String adminThreadName() { return p.getString("adminThreadName", ""); }
+
+    public void setAdminThread(String id, String name) {
+        if (id == null) p.edit().remove("adminThread").remove("adminThreadName").apply();
+        else p.edit().putString("adminThread", id).putString("adminThreadName", name).apply();
+    }
+
     /** Only the admin session token is kept, never the password. */
     public String adminToken() { return p.getString("adminToken", null); }
 
     public void setAdminToken(String t) {
-        if (t == null) p.edit().remove("adminToken").apply();
+        if (t == null) p.edit().remove("adminToken").remove("adminThread").remove("adminThreadName").apply();
         else p.edit().putString("adminToken", t).apply();
     }
     public String token() { return p.getString("token", null); }

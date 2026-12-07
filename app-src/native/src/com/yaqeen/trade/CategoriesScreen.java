@@ -106,7 +106,7 @@ public final class CategoriesScreen {
             nlp.topMargin = Ui.dp(a, 10);
             card.addView(name, nlp);
 
-            TextView count = Ui.text(a, cat.countIn(c.id) + " " + Strings.t("items_count"), 10, Ui.MUTED);
+            TextView count = Ui.text(a, Strings.items(cat.countIn(c.id)), 10, Ui.MUTED);
             count.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

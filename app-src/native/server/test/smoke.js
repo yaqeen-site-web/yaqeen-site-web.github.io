@@ -61,12 +61,13 @@ function check(name, ok, extra) {
   check('faq question answered by the bot', m2.status === 200 && m2.json.bot === true);
 
   const m3 = await call('POST', '/threads/' + th.json.threadId + '/messages',
-    { body: 'سؤال مش واضح خالص', lang: 'ar' }, th.json.token);
-  check('unclear message gets a human-will-reply note', m3.status === 200 && m3.json.bot === false);
+    { body: 'عايز ارجع منتج', lang: 'ar' }, th.json.token);
+  check('refund request is handed to a human', m3.status === 200 && m3.json.bot === false);
 
   const msgs = await call('GET', '/threads/' + th.json.threadId + '/messages', undefined, th.json.token);
   const bodies = (msgs.json.messages || []).map(m => m.body).join('\n');
-  check('bot reply is stored', bodies.includes('لقيت لك') || bodies.includes('التوصيل'));
+  check('bot reply is stored', bodies.includes('أيوه عندنا') || bodies.includes('التوصيل'));
+  check('the bot never states a price', !/\d+\s*(ج\.?م|جنيه|egp)/i.test(bodies));
   check('human ping stored once', (msgs.json.messages || []).filter(m => m.author === 'bot').length === 3);
 
   const order = await call('POST', '/orders', {

@@ -53,7 +53,7 @@ public final class ProductStrip extends FrameLayout {
         }
     }
 
-    private View card(MainActivity a, Model.Product p, boolean ar, boolean first) {
+    private View card(final MainActivity a, final Model.Product p, final boolean ar, boolean first) {
         FrameLayout box = new FrameLayout(a);
         int size = Ui.dp(a, CARD_DP);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
@@ -82,6 +82,12 @@ public final class ProductStrip extends FrameLayout {
         clp.gravity = Gravity.BOTTOM;
         clp.setMargins(Ui.dp(a, 4), 0, Ui.dp(a, 4), Ui.dp(a, 5));
         box.addView(cap, clp);
+
+        // a tap on a card opens that product, like the grid does
+        box.setClickable(true);
+        box.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { a.openProduct(p.id); }
+        });
         return box;
     }
 

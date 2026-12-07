@@ -87,11 +87,6 @@ public final class ProductCard {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         mlp.topMargin = Ui.dp(a, 7);
 
-        TextView min = Ui.label(a, Strings.t("min_order") + " " + p.min + " " + p.unit(ar),
-                9.5f, Ui.GOLD_D, false);
-        min.setMaxLines(1);
-        min.setEllipsize(TextUtils.TruncateAt.END);
-        meta.addView(min, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         int qty = Store.get(a).qtyOf(p.id);
         if (qty > 0) {
