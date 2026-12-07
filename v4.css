@@ -59,3 +59,19 @@ section:not(.hero){padding:60px 6vw}
   .hib{width:32px;height:32px}
   .hib svg{width:17px;height:17px}
 }
+
+/* Hero, 2.5: deep navy with a restrained gold lattice. No starfield, no particles. */
+.hero{
+  background:
+    repeating-linear-gradient(45deg, rgba(217,180,95,.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(-45deg, rgba(217,180,95,.05) 0 1px, transparent 1px 46px),
+    radial-gradient(120% 80% at 50% 0%, #12203a 0%, #0c1729 48%, #060a14 100%) !important;
+}
+.hero canvas{display:none !important}
+.hero .pi{position:relative}
+.hero .pi b{
+  position:absolute;inset-inline:0;bottom:0;padding:4px 5px 3px;
+  font:600 9px/1.15 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color:#f3d98b;background:linear-gradient(to top,rgba(6,10,20,.94),rgba(6,10,20,0));
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
