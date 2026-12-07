@@ -146,6 +146,13 @@ public final class HomeScreen {
         nlp.topMargin = Ui.dp(a, 10);
         content.addView(note, nlp);
 
+        // real catalogue products sliding across the card, where the old category strip used to be
+        ProductStrip strip = new ProductStrip(a, cat.products, ar);
+        LinearLayout.LayoutParams stripLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 56));
+        stripLp.topMargin = Ui.dp(a, 14);
+        content.addView(strip, stripLp);
+
         card.addView(content, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;

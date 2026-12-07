@@ -41,6 +41,8 @@ public final class HeroView extends View {
             ps = new float[N], pa = new float[N], pp = new float[N];
 
     private final float sway, repel;
+    private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint gridPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float intensity;
     private final boolean animate;
     private final Random rnd = new Random();
@@ -70,6 +72,9 @@ public final class HeroView extends View {
         intensity = Motion.intensity(c);
         animate = intensity > 0f;
         dotPaint.setStyle(Paint.Style.FILL);
+        gridPaint.setStyle(Paint.Style.STROKE);
+        gridPaint.setStrokeWidth(Math.max(1f, Ui.dp(getContext(), 0.7f)));
+        gridPaint.setColor(0x18D9B45F);
         linePaint.setStyle(Paint.Style.FILL);
         glowPaint.setFilterBitmap(true);
         Random r = new Random(20170412L);
@@ -140,6 +145,11 @@ public final class HeroView extends View {
         float dt = animate && lastNs != 0L ? Math.min(64f, (now - lastNs) / 1000000f) : 0f;
         lastNs = now;
 
+        if (bgPaint.getShader() == null) {
+            bgPaint.setShader(new LinearGradient(0, 0, 0, h, 0xFF0C1729, 0xFF060A14, Shader.TileMode.CLAMP));
+        }
+        cv.drawRect(0, 0, w, h, bgPaint);
+
         float gx, gy;
         if (touching) {
             gx = touchX;
@@ -153,28 +163,12 @@ public final class HeroView extends View {
             cv.drawBitmap(glowBmp, null, glowDst, glowPaint);
         }
 
-        for (int i = 0; i < N; i++) {
-            if (animate) {
-                py[i] -= ps[i] * dt;
-                if (py[i] < 0f) { py[i] = 1f; px[i] = rnd.nextFloat(); }
-            }
-            float x = px[i] * w + (float) Math.sin(t / 2000f + pp[i]) * sway;
-            float y = py[i] * h;
-            if (touching) {
-                float dx = x - touchX, dy = y - touchY;
-                float dd = (float) Math.sqrt(dx * dx + dy * dy);
-                if (dd > 0.001f && dd < repel) {
-                    x += dx / dd * (repel - dd) * 0.3f;
-                    y += dy / dd * (repel - dd) * 0.3f;
-                }
-            }
-            float a = pa[i] * (0.65f + 0.35f * (float) Math.sin(t / 700f + pp[i])) * (0.55f + 0.45f * intensity);
-            int alpha = (int) (a * 255f);
-            if (alpha < 8) alpha = 8;
-            if (alpha > 255) alpha = 255;
-            dotPaint.setColor(GOLD);
-            dotPaint.setAlpha(alpha);
-            cv.drawCircle(x, y, pr[i], dotPaint);
+        // restrained gold geometry on deep navy: no stars, no dots, nothing that reads as sci-fi
+        float spacing = Ui.dp(getContext(), 44);
+        float drift = animate ? (t * 0.006f) % spacing : 0f;
+        for (float x = -h + drift; x < w + h; x += spacing) {
+            cv.drawLine(x, 0, x + h, h, gridPaint);
+            cv.drawLine(x + h, 0, x, h, gridPaint);
         }
 
         if (lineH > 0f && lineGrad != null) {
