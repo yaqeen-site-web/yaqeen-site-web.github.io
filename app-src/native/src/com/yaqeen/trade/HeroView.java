@@ -171,17 +171,5 @@ public final class HeroView extends View {
             cv.drawLine(x + h, 0, x, h, gridPaint);
         }
 
-        if (lineH > 0f && lineGrad != null) {
-            float p = (t % LINE_MS) / LINE_MS;
-            float grow = p < 0.5f ? p / 0.5f : 1f - (p - 0.5f) / 0.5f;
-            float y0 = h - lineH;
-            float top = p < 0.5f ? y0 : y0 + lineH * (1f - grow);
-            float bot = p < 0.5f ? y0 + lineH * grow : y0 + lineH;
-            if (bot - top >= 1f) {
-                float cx = w / 2f;
-                rect.set(cx - lineW / 2f, top, cx + lineW / 2f, bot);
-                cv.drawRect(rect, linePaint);
-            }
-        }
     }
 }

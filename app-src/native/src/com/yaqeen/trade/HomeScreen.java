@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -146,12 +147,46 @@ public final class HomeScreen {
         nlp.topMargin = Ui.dp(a, 10);
         content.addView(note, nlp);
 
-        // real catalogue products sliding across the card, where the old category strip used to be
-        ProductStrip strip = new ProductStrip(a, cat.products, ar);
-        LinearLayout.LayoutParams stripLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 64));
-        stripLp.topMargin = Ui.dp(a, 14);
-        content.addView(strip, stripLp);
+        // a static row of real products: every card whole, nothing scrolls, nothing is clipped
+        int gap = Ui.dp(a, 8);
+        int avail = a.getResources().getDisplayMetrics().widthPixels - Ui.dp(a, 32) - ph * 2;
+        int per = Ui.dp(a, 84);
+        int n = Math.max(3, avail / per);
+        if (n > cat.products.size()) n = Math.max(1, cat.products.size());
+        int cardW = (avail - (n - 1) * gap) / n;
+        int leftover = avail - (n * cardW + (n - 1) * gap);
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < n; i++) {
+            Model.Product p = cat.products.get(i);
+            int w = i == n - 1 ? cardW + leftover : cardW;
+            LinearLayout box = new LinearLayout(a);
+            box.setOrientation(LinearLayout.VERTICAL);
+            ImageView img = new ImageView(a);
+            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            img.setBackground(Ui.round(0xFFF4F1E8, 10, a));
+            img.setClipToOutline(true);
+            int ip = Ui.dp(a, 4);
+            img.setPadding(ip, ip, ip, ip);
+            Img.load(img, p, w, w, android.R.color.transparent);
+            box.addView(img, new LinearLayout.LayoutParams(w, w));
+            TextView nm = Ui.text(a, p.name(ar), 9, Ui.MUTED);
+            nm.setMaxLines(2);
+            nm.setSingleLine(false);
+            nm.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(w,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            nameLp.topMargin = Ui.dp(a, 4);
+            box.addView(nm, nameLp);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(w,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) blp.setMarginStart(gap);
+            row.addView(box, blp);
+        }
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowLp.topMargin = Ui.dp(a, 14);
+        content.addView(row, rowLp);
 
         card.addView(content, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
