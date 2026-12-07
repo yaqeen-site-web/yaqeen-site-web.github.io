@@ -60,7 +60,7 @@ public final class ProductStrip extends FrameLayout {
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER_HORIZONTAL);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(a, 66), Ui.dp(a, 56));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(a, 66), Ui.dp(a, 62));
         lp.setMarginEnd(Ui.dp(a, 8));
         box.setLayoutParams(lp);
 
@@ -78,7 +78,9 @@ public final class ProductStrip extends FrameLayout {
         name.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(Ui.dp(a, 62),
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        nlp.topMargin = Ui.dp(a, 4);
+        nlp.topMargin = Ui.dp(a, 3);
+        nlp.bottomMargin = Ui.dp(a, 2);
+        name.setPadding(0, 0, 0, Ui.dp(a, 1));
         box.addView(name, nlp);
         return box;
     }
