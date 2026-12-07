@@ -2,17 +2,9 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. the ring of product icons drifts slowly instead of sitting still */
-  function orbit() {
-    var band = document.querySelector('.hero .gband');
-    if (!band || reduce) return;
-    var icons = band.querySelectorAll('.gi');
-    if (!icons.length) return;
-    var ring = document.createElement('div');
-    ring.className = 'orbit';
-    band.appendChild(ring);
-    for (var i = 0; i < icons.length; i++) ring.appendChild(icons[i]);
-  }
+  /* 1. the icon ring drifts: pure CSS (see .hero .gband .gi), so nothing to build here.
+        A full 360 orbit would swing the icons out of the band, so they breathe in place. */
+  function orbit() {}
 
   /* 2. cards arrive as they come into view, photo easing up to full size */
   function reveal() {
