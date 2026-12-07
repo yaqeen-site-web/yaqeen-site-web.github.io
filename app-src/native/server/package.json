@@ -1,0 +1,10 @@
+{
+  "name": "yaqeen-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yaqeen backend: catalogue, orders, customer chat, catalogue bot. No secrets in this repo.",
+  "main": "src/server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node src/server.js", "test": "node test/smoke.js" },
+  "dependencies": { "fastify": "^5.2.0" }
+}
