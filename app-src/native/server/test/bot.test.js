@@ -48,6 +48,20 @@ check('بوردة ايفون 11 برو', { ids: [23], kind: 'products' });
 check('مدخل شاحن ايفون 12', { ids: [26], kind: 'products' });
 check('محتاج قطع غيار', { kind: 'faq' });
 
+// the minimum-order wording is the app's wording, with the right unit form for the number
+const mo = check('عايز شاحن سريع للآيفون', { kind: 'products' });
+assert.ok(mo.reply.includes('الحد الأدنى للطلب: 10 قطع'), 'charger line should say 10 قطع: ' + mo.reply);
+const mo2 = check('عندكم كابل تايب سي', { kind: 'products' });
+assert.ok(mo2.reply.includes('الحد الأدنى للطلب: 20 قطعة'), 'cable line should say 20 قطعة: ' + mo2.reply);
+for (const line of mo.reply.split('\n').filter(l => l.includes('—'))) {
+  assert.ok(line.includes('الحد الأدنى للطلب: '), 'every product line carries the minimum order: ' + line);
+  assert.ok(!/أقل كمية/.test(line), 'old wording gone: ' + line);
+}
+assert.strictEqual(bot.unitForm(10, 'قطعة|قطع', true), 'قطع');
+assert.strictEqual(bot.unitForm(20, 'قطعة|قطع', true), 'قطعة');
+assert.strictEqual(bot.unitForm(1, 'قطعة|قطع', true), 'قطعة');
+assert.strictEqual(bot.unitForm(2, 'piece|pieces', false), 'pieces');
+
 // never a price
 const p1 = check('بكام الشاحن السريع؟', { kind: 'products' });
 assert.ok(p1.reply.includes('السعر'), 'price question should hand pricing to sales');
@@ -56,7 +70,7 @@ assert.ok(!/\d/.test(p2.reply.split('\n').pop()), 'last line should not be a num
 
 // documented policies
 check('بتشتغلوا بالقطاعي؟', { kind: 'faq', text: 'الجملة' });
-check('اقل كمية كام؟', { kind: 'faq', text: 'أقل كمية' });
+check('اقل كمية كام؟', { kind: 'faq', text: 'الحد الأدنى للطلب' });
 check('الشحن بياخد قد ايه؟', { kind: 'faq', text: 'التوصيل' });
 check('الدفع ازاي؟', { kind: 'faq', text: 'تحويل' });
 check('في ضمان؟', { kind: 'faq', text: 'الضمان' });

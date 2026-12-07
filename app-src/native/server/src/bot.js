@@ -93,11 +93,11 @@ const POLICY = {
     en: 'Payment is by bank transfer or cash on delivery by agreement. There is no payment inside the app.'
   },
   wholesale: {
-    ar: 'احنا بالجملة بس، ومفيش بيع قطاعي. أقل كمية مكتوبة على كل منتج.',
+    ar: 'احنا بالجملة بس، ومفيش بيع قطاعي. الحد الأدنى للطلب مكتوب على كل منتج.',
     en: 'We sell wholesale only, no retail. The minimum order is shown on each product.'
   },
   minOrder: {
-    ar: 'أقل كمية مكتوبة على كل منتج (مثلاً 10 قطع للشواحن والسماعات، و20 قطعة للكابلات).',
+    ar: 'الحد الأدنى للطلب مكتوب على كل منتج (مثلاً 10 قطع للشواحن والسماعات و20 قطعة للكابلات).',
     en: 'The minimum order is shown on each product (for example 10 pieces for chargers, 20 for cables).'
   },
   warranty: {
@@ -255,7 +255,6 @@ const T = {
   ar: {
     yes: 'أيوه عندنا',
     and: 'وكمان',
-    min: (n, unit) => `أقل كمية ${n} ${unit}`,
     order: 'تحب أجهزلك طلب؟ اكتب لي الكمية.',
     number: 'ابعتلي رقمك وفريق المبيعات يبعتلك السعر.',
     priceNo: 'السعر بيأكده فريق المبيعات، ومش بنكتب أسعار هنا.',
@@ -271,7 +270,6 @@ const T = {
   en: {
     yes: 'Yes, we have',
     and: 'also',
-    min: (n, unit) => `minimum ${n} ${unit}`,
     order: 'Want me to prepare an order? Tell me the quantity.',
     number: 'Send me your number and sales will send the price.',
     priceNo: 'Sales confirms the price, we do not list prices here.',
@@ -309,18 +307,29 @@ function name(p, ar) {
   return ar ? (p.ar || p.en || '') : (p.en || p.ar || '');
 }
 
-function unit(p, ar) {
-  const u = (ar ? p.unitAr : p.unitEn) || '';
-  return u.split('|')[0] || (ar ? 'قطعة' : 'piece');
+/**
+ * The unit written the way the number needs it. The catalogue stores both forms as
+ * "قطعة|قطع"; 3-10 takes the plural, everything else the singular. This is the same rule the
+ * Android app uses (Model.unitFor), so the bot and the app say the same thing.
+ */
+function unitForm(n, raw, ar) {
+  const parts = String(raw || '').split('|');
+  const one = (parts[0] || (ar ? 'قطعة' : 'piece')).trim();
+  const many = (parts[1] || one).trim();
+  if (!ar) return n === 1 ? one : many;
+  return n >= 3 && n <= 10 ? many : one;
+}
+
+/** The one place the minimum-order wording lives, so it can never drift again. */
+function minOrderLine(p, ar) {
+  const u = unitForm(p.min, ar ? p.unitAr : p.unitEn, ar);
+  return ar ? `الحد الأدنى للطلب: ${p.min} ${u}` : `Minimum order: ${p.min} ${u}`;
 }
 
 /** One short line describing a real product, without any price. */
 function line(p, ar, lead) {
-  const t = T[ar ? 'ar' : 'en'];
-  const spec = (ar ? p.descAr : p.descEn) || '';
-  const short = spec.length > 58 ? spec.slice(0, 57) + '…' : spec;
   const head = lead ? lead + ' ' : '';
-  return `${head}${name(p, ar)} — ${short} (${t.min(p.min, unit(p, ar))})`;
+  return `${head}${name(p, ar)} — ${minOrderLine(p, ar)}`;
 }
 
 // ------------------------------------------------------------------- answers
@@ -396,4 +405,4 @@ function answer(text, catalogue, lang) {
   return { reply: `${t.menu}`, kind: 'menu', productIds: [], human: false };
 }
 
-module.exports = { answer, norm, searchProducts, POLICY };
+module.exports = { answer, norm, searchProducts, POLICY, minOrderLine, unitForm };
