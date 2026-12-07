@@ -103,7 +103,6 @@ section:not(.hero){padding:60px 6vw}
     var(--glow-mid, rgba(232,193,112,.20)) 38%,
     var(--glow-edge, rgba(199,155,62,.08)) 62%,
     transparent 78%) !important}
-.hero .orb{display:none !important}
 .hero .mark b{
   background:var(--mark-grad, linear-gradient(100deg,#FFFDF2,#B98A2E,#5E3F0D,#F7E6B4)) !important;
   background-size:250% 100% !important;
@@ -117,10 +116,11 @@ section:not(.hero){padding:60px 6vw}
   font-weight:800 !important}
 .hero p{color:var(--tag2, #DDBE78) !important;font-weight:600}
 
-/* Motion 1: the wordmark catches a slow band of light, the icon ring drifts, cards arrive. */
+/* Motion 1: the wordmark catches a slow band of light, the icon ring drifts, and cards take a gold edge
+   on hover and on tap. The card reveal is the site's own (css/style.v2.css + js/animations.v2.js) and is
+   not repeated here. Transform and opacity only, and all of it stops under prefers-reduced-motion. */
 @keyframes yqSweep{0%{background-position:250% 0}100%{background-position:-50% 0}}
 .hero .mark b{animation:yqSweep 7s linear infinite !important}
-@keyframes yqOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 /* the icons drift along the wire instead of sitting still: a slow bob plus a lazy sideways
    float. A full 360 spin would swing them out of the band, so the ring breathes in place. */
 @keyframes yqBob{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}100%{transform:translate3d(0,0,0)}}
@@ -129,17 +129,9 @@ section:not(.hero){padding:60px 6vw}
 .hero .gband .gi:nth-child(2n){animation-duration:8.5s,23s;animation-delay:-1.4s,-3.2s}
 .hero .gband .gi:nth-child(3n){animation-duration:6.2s,17s;animation-delay:-2.6s,-6.1s}
 .hero .gband .gi:nth-child(5n){animation-duration:9.4s,26s;animation-delay:-.8s,-9.5s}
-#grid > *,#products > *{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
-#grid > .rv,#products > .rv{opacity:0;transform:translate3d(0,18px,0)}
-#grid > .rv-in,#products > .rv-in{opacity:1;transform:none}
-#grid > * img,#products > * img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-#grid > .rv img,#products > .rv img{transform:scale(.96)}
-#grid > .rv-in img,#products > .rv-in img{transform:scale(1)}
-@media (hover:hover){#grid > *:hover,#products > *:hover{box-shadow:0 0 0 1px rgba(217,180,95,.55),0 10px 28px rgba(0,0,0,.45)}}
-#grid > .tap,#products > .tap{box-shadow:0 0 0 1px rgba(217,180,95,.55),0 10px 28px rgba(0,0,0,.45)}
+@media (hover:hover){#grid .p:hover,#products .p:hover,#grid > *:hover,#products > *:hover{box-shadow:0 0 0 1px rgba(217,180,95,.55),0 10px 28px rgba(0,0,0,.45)}}
+#grid .p.tap,#products .p.tap,#grid > .tap,#products > .tap{box-shadow:0 0 0 1px rgba(217,180,95,.55),0 10px 28px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion: reduce){
   .hero .mark b{animation:none !important}
-  .hero .gband .orbit,.hero .gband .orbit .gi{animation:none !important}
-  #grid > *,#products > *{transition:none !important;opacity:1 !important;transform:none !important}
-  #grid > * img,#products > * img{transition:none !important;transform:none !important}
+  .hero .gband .gi{animation:none !important}
 }
