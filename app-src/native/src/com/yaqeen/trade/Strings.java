@@ -70,6 +70,20 @@ public final class Strings {
         put("about_body", "شركة يقين للبيع بالجملة للمحلات والشركات. نوفر قطع الغيار والإلكترونيات وإكسسوارات الموبايل واللابتوب بأسعار الجملة، مع توصيل لكل المحافظات.",
              "Yaqeen supplies shops and companies wholesale: spare parts, electronics and mobile & laptop accessories at wholesale prices, delivered nationwide.");
         put("wa_chat", "محادثة واتساب", "Chat on WhatsApp");
+        put("chat_btn", "الشات مع يقين", "Chat with Yaqeen");
+        put("chat_title", "الشات مع يقين", "Chat with Yaqeen");
+        put("chat_intro", "اسأل عن أي منتج أو سعر وهنرد عليك هنا. الشات محتاج نت.", "Ask about any product or price and we answer here. Needs a connection.");
+        put("chat_name", "اسمك", "Your name");
+        put("chat_phone", "رقم الموبايل", "Phone number");
+        put("chat_start", "ابدأ الشات", "Start chat");
+        put("chat_send", "إرسال", "Send");
+        put("chat_hint", "اكتب رسالتك…", "Type a message…");
+        put("chat_sending", "بيتبعت…", "Sending…");
+        put("chat_offline", "مفيش نت دلوقتي. رسالتك محفوظة وهتتبعت لوحدها أول ما النت يرجع.", "No connection. Your message is saved and will send itself when the network is back.");
+        put("chat_empty", "ابعت أول رسالة.", "Send the first message.");
+        put("chat_bad_phone", "اكتب رقم موبايل صح", "Enter a valid phone number");
+        put("chat_bad_name", "اكتب اسمك", "Enter your name");
+        put("chat_wait", "بنجهز الشات…", "Setting up…");
         put("language", "اللغة", "Language");
         put("arabic", "العربية", "العربية");
         put("english", "English", "English");

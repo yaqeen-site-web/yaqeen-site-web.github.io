@@ -82,6 +82,22 @@ public final class ContactScreen {
         });
         col.addView(wa, walp);
 
+        // in-app chat with the store
+        LinearLayout chat = new LinearLayout(a);
+        chat.setOrientation(LinearLayout.HORIZONTAL);
+        chat.setGravity(Gravity.CENTER);
+        chat.setBackground(Ui.ripple(a, Ui.roundStroke(Ui.SURF2, 14, Ui.LINE, 1, a)));
+        chat.setClickable(true);
+        chat.setPadding(wp, wv, wp, wv);
+        chat.addView(Ui.label(a, Strings.t("chat_btn"), 13.5f, Ui.GOLD, true));
+        LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chlp.topMargin = Ui.dp(a, 10);
+        chat.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { a.showChat(); }
+        });
+        col.addView(chat, chlp);
+
         // language
         col.addView(Ui.spacer(a, 22));
         col.addView(Ui.label(a, Strings.t("language"), 15, Ui.TXT, true));

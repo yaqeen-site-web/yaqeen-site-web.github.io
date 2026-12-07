@@ -31,6 +31,7 @@ const CATALOG_PATH = process.env.CATALOG_PATH || path.join(__dirname, '..', '..'
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_TOTP_SECRET = process.env.ADMIN_TOTP_SECRET || '';
 const RETENTION_DAYS = Number(process.env.RETENTION_DAYS || 365);
+const VERSION = '0.1.0';
 const ADMIN_SESSION_HOURS = 12;
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
@@ -78,17 +79,36 @@ function rateLimited(ip, limit = 60, windowMs = 60000) {
   return b.n > limit;
 }
 
+const CATALOG_URL = process.env.CATALOG_URL || 'https://yaqeen-site-web.github.io/app/catalog.json';
+
 let catalogCache = { mtime: 0, body: null };
+let urlBody = null;
+
+// The site rebuilds app/catalog.json on every push, so the running server follows that file
+// instead of shipping its own copy: prices and sizes reach the app and the chat without a redeploy.
+async function refreshFromUrl() {
+  if (!CATALOG_URL || CATALOG_URL === 'none') return;
+  try {
+    const res = await fetch(CATALOG_URL, { headers: { 'cache-control': 'no-cache' } });
+    if (!res.ok) return;
+    const body = await res.json();
+    if (body && Array.isArray(body.products) && body.products.length) urlBody = body;
+  } catch (e) {
+    // keep whatever we had: the last good copy, or the local file
+  }
+}
+
 function readCatalog() {
+  if (urlBody) return urlBody;
   try {
     const st = fs.statSync(CATALOG_PATH);
     if (st.mtimeMs !== catalogCache.mtime) {
       catalogCache = { mtime: st.mtimeMs, body: JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8')) };
     }
-    return catalogCache.body;
   } catch (e) {
-    return null;
+    // no local copy: we rely on the version fetched from CATALOG_URL
   }
+  return catalogCache.body;
 }
 
 function whatsappText(order, catalogue) {
@@ -136,6 +156,46 @@ function adminOnly(req, reply, done) {
   if (!row || row.expires < now()) { reply.code(401).send({ error: 'unauthorized' }); return; }
   done();
 }
+
+refreshFromUrl();
+setInterval(refreshFromUrl, 5 * 60 * 1000).unref();
+
+app.get('/', async (req, reply) => {
+  // A plain page for the person who opens the URL in a browser. It must never throw:
+  // if the catalogue is missing it still renders and says so.
+  let count = '\u2014';
+  let ok = false;
+  try {
+    const cat = readCatalog();
+    if (cat && Array.isArray(cat.products) && cat.products.length) { count = String(cat.products.length); ok = true; }
+  } catch (e) {
+    count = '\u2014';
+  }
+  const colour = ok ? '#1f9d55' : '#b7791f';
+  const status = ok ? '\u0634\u063a\u0627\u0644' : '\u0634\u063a\u0627\u0644 \u00b7 \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a';
+  const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>\u064a\u0642\u064a\u0646 API</title><style>'
+    + 'body{margin:0;background:#0b0b0c;color:#f5f2ea;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;'
+    + 'display:flex;min-height:100vh;align-items:center;justify-content:center}'
+    + '.card{width:min(92vw,460px);background:#141416;border:1px solid #26262a;border-radius:16px;padding:28px}'
+    + 'h1{font-size:22px;margin:0 0 4px;letter-spacing:.04em}'
+    + '.sub{color:#9a9a9f;font-size:13px;margin:0 0 20px}'
+    + '.row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #222226;font-size:14px}'
+    + '.k{color:#9a9a9f}.v{font-weight:600}'
+    + '.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:' + colour + ';margin-inline-end:8px}'
+    + 'a{color:#d9b46a;text-decoration:none;border-bottom:1px solid #4a3d22}'
+    + '</style></head><body><div class="card">'
+    + '<h1>\u064a\u0642\u064a\u0646 API</h1><p class="sub">\u062e\u062f\u0645\u0629 \u0627\u0644\u0645\u062a\u062c\u0631 \u0648\u0627\u0644\u0634\u0627\u062a</p>'
+    + '<div class="row"><span class="k">\u0627\u0644\u062d\u0627\u0644\u0629</span><span class="v"><span class="dot"></span>' + status + '</span></div>'
+    + '<div class="row"><span class="k">\u0639\u062f\u062f \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a</span><span class="v">' + count + '</span></div>'
+    + '<div class="row"><span class="k">\u0627\u0644\u0625\u0635\u062f\u0627\u0631</span><span class="v">' + VERSION + '</span></div>'
+    + '<div class="row"><span class="k">\u0641\u062d\u0635 \u0627\u0644\u0633\u0631\u064a\u0639</span><span class="v"><a href="/health">/health</a></span></div>'
+    + '<div class="row"><span class="k">\u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c</span><span class="v"><a href="/catalog">/catalog</a></span></div>'
+    + '</div></body></html>';
+  reply.header('content-type', 'text/html; charset=utf-8');
+  return reply.send(html);
+});
 
 app.get('/health', async () => ({ ok: true, ts: now() }));
 

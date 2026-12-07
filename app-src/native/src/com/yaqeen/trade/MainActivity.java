@@ -51,6 +51,7 @@ public class MainActivity extends Activity implements Store.Listener {
     private int openProduct = -1;
     private String openCat = null;
     private String query = "";
+    private boolean openChat;
 
     private static final class NavState {
         int tab; int product; String cat;
@@ -122,7 +123,7 @@ public class MainActivity extends Activity implements Store.Listener {
     private void applyCatalog(Model next) {
         Catalog.set(next);
         boolean typing = getCurrentFocus() instanceof EditText;
-        boolean listScreen = openProduct < 0
+        boolean listScreen = openProduct < 0 && !openChat
                 && (tab == TAB_HOME || tab == TAB_CATS || openCat != null);
         if (!typing && listScreen) render(false); else updateNav();
     }
@@ -337,7 +338,12 @@ public class MainActivity extends Activity implements Store.Listener {
         render(true);
     }
 
+    public void showChat() { openChat = true; render(true); }
+
+    public void closeChat() { openChat = false; render(false); }
+
     public void back() {
+        if (openChat) { openChat = false; render(false); return; }
         if (!history.isEmpty()) {
             NavState s = history.pop();
             tab = s.tab; openProduct = s.product; openCat = s.cat;
@@ -357,7 +363,10 @@ public class MainActivity extends Activity implements Store.Listener {
     private void render(boolean animate) {
         View v;
         boolean slide = false;
-        if (openProduct >= 0) {
+        if (openChat) {
+            v = new ChatScreen(this).build();
+            slide = true;
+        } else if (openProduct >= 0) {
             v = new ProductScreen(this, openProduct).build();
             slide = true;
         } else if (openCat != null) {

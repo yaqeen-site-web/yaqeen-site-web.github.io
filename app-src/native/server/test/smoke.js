@@ -7,6 +7,7 @@ const path = require('node:path');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'yaqeen-test-'));
 process.env.DB_PATH = path.join(tmp, 'test.db');
 process.env.CATALOG_PATH = path.join(__dirname, '..', '..', 'assets', 'catalog.json');
+process.env.CATALOG_URL = 'none'; // tests read the local file, no network
 process.env.ADMIN_PASSWORD = 'test-password-123';
 process.env.ADMIN_TOTP_SECRET = '';
 
