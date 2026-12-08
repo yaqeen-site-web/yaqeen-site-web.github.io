@@ -126,6 +126,43 @@ $("copy").addEventListener("click",function(){
  else{var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);done()}
 });
 $("print").addEventListener("click",function(){window.print()});
+
+/* ===== his own price sheet: paste it once, keep it portable ===== */
+function sheetParse(txt){
+ var out={},miss=[],n=0;
+ String(txt||"").split(/\r?\n/).forEach(function(line){
+  var s=line.trim();
+  if(!s||s.charAt(0)==="#"||s.charAt(0)==="//")return;
+  var m=s.match(/^(.*?)\s*[=,\t]\s*([0-9]+(?:\.[0-9]+)?)\s*(?:ج\.?م|جنيه|egp)?\s*$/i);
+  if(!m)return;
+  var key=m[1].replace(/["']/g,"").trim(),price=parseFloat(m[2]);
+  if(!(price>0))return;
+  var p=/^[0-9]+$/.test(key)?prod(parseInt(key,10)):findProd(key);
+  n++;
+  if(p)out[p.id]=price;else miss.push(key);
+ });
+ return {prices:out,miss:miss,lines:n};
+}
+$("pimp").addEventListener("click",function(){
+ var r=sheetParse($("psheet").value),k=0;
+ for(var id in r.prices){prices[id]=r.prices[id];k++}
+ lss(LS_PRICES,prices);
+ rows.forEach(function(row){if(!(parseFloat(row.price)>0)&&prices[row.id]!=null)row.price=prices[row.id]});
+ paint();
+ var msg=k?("تم تحميل "+k+" سعر وحفظهم على الجهاز."):"مفيش سطور مقروءة. الشكل: اسم الصنف = السعر.";
+ if(r.miss.length)msg+=" مش لاقي: "+r.miss.slice(0,4).join("، ")+(r.miss.length>4?" وغيرهم":"");
+ $("pmsg2").textContent=msg;
+});
+$("pexp").addEventListener("click",function(){
+ var lines=[];
+ for(var id in prices){var p=prod(id);if(p&&parseFloat(prices[id])>0)lines.push(nm(p)+" = "+prices[id])}
+ var txt=lines.join("\n");
+ $("psheet").value=txt;
+ var done=function(){$("pmsg2").textContent=lines.length?("صدّرت "+lines.length+" سعر. انسخهم واحفظهم برة المتصفح."):"لسه مفيش أسعار محفوظة."};
+ if(txt&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(done)}
+ else done();
+});
+
 (function init(){
  var dl=$("plist"),h="";
  PRODUCTS.forEach(function(p){h+="<option value='"+esc(nm(p))+"'>"});

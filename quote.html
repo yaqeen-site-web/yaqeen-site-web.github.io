@@ -8,6 +8,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23080c16'/><text x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d9b45f'>Y</text></svg>">
 <link rel="stylesheet" href="css/style.v2.css">
 <link rel="stylesheet" href="v3.css">
+<style>
+.qsheet{margin-top:14px;padding-top:12px;border-top:1px solid #d9b45f33}
+.qsheet h3{margin:0 0 6px;font-size:15px;color:#e9c46a}
+.qsheet textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.7;padding:10px;border-radius:10px;border:1px solid #d9b45f55;background:#070a14cc;color:#f4ead2;direction:ltr;text-align:left}
+</style>
 </head>
 <body class="ck">
 <div class="cktop">
@@ -53,6 +58,16 @@
       <button type="button" class="btn2" id="clearp">مسح الأسعار المحفوظة</button>
       <button type="button" class="btn2" id="clearl">مسح الأصناف</button>
     </div>
+    <div class="qsheet">
+      <h3>ملف أسعاري</h3>
+      <p class="note">سطر لكل صنف: اسم الصنف = السعر. الصق قايمة أسعارك هنا مرة واحدة، أو صدّرها كنسخة تحفظها برة المتصفح. الأسعار دي على جهازك بس ومش بتظهر على الموقع.</p>
+      <textarea id="psheet" rows="5" placeholder="UGREEN USB C to USB C Cable 100W PD Fast Charging = 120"></textarea>
+      <div class="qacts">
+        <button type="button" class="btn2" id="pimp">حمّل الأسعار من النص</button>
+        <button type="button" class="btn2" id="pexp">صدّر أسعاري الحالية</button>
+      </div>
+      <p class="note" id="pmsg2"></p>
+    </div>
     <p class="note" id="saved"></p>
   </div>
 
@@ -71,5 +86,5 @@
 
 <script>var SPIMG={};</script>
 <script defer src="js/config.v2.js"></script>
-<script defer src="quote.v3.js"></script>
+<script defer src="quote.v3.js?v=2"></script>
 </body></html>
