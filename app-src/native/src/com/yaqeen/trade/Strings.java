@@ -40,6 +40,10 @@ public final class Strings {
         put("products_in", "منتجات قسم", "Products in");
 
         put("add_to_cart", "أضف إلى السلة", "Add to cart");
+        put("share_item", "شارك الصنف على واتساب", "Share this item on WhatsApp");
+        put("share_head", "طلب سعر من تطبيق يقين", "Quote request from the Yaqeen app");
+        put("share_items", "الأصناف:", "Items:");
+        put("share_ref", "المنتج رقم", "Item no.");
         put("added", "تمت الإضافة إلى السلة", "Added to cart");
         put("qty", "الكمية", "Quantity");
         put("min_order", "الحد الأدنى للطلب", "Minimum order");

@@ -233,6 +233,23 @@ public final class ProductScreen {
         blp2.topMargin = Ui.dp(a, 12);
         blp2.setMarginStart(Ui.dp(a, 12));
         photo.addView(back, blp2);
+
+        // share this exact item to WhatsApp: item, size and the quantity on screen
+        ImageView share = Ui.icon(a, R.drawable.ic_whatsapp, Ui.GOLD, 18);
+        share.setBackground(Ui.round(0xCC0A0F1C, 20, a));
+        share.setPadding(Ui.dp(a, 8), Ui.dp(a, 8), Ui.dp(a, 8), Ui.dp(a, 8));
+        share.setContentDescription(Strings.t("share_item"));
+        share.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String sz = sizeIdx >= 0 ? p.sizeName(sizeIdx, ar) : "";
+                Share.send(a, p, qty, sz);
+            }
+        });
+        FrameLayout.LayoutParams shlp = new FrameLayout.LayoutParams(
+                Ui.dp(a, 36), Ui.dp(a, 36), Gravity.TOP | Gravity.END);
+        shlp.topMargin = Ui.dp(a, 12);
+        shlp.setMarginEnd(Ui.dp(a, 12));
+        photo.addView(share, shlp);
         return wrap;
     }
 

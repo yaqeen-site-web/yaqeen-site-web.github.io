@@ -106,6 +106,12 @@ public final class ProductCard {
         card.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { a.openProduct(p.id); }
         });
+        card.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                Share.send(a, p, p.min, p.sizes.isEmpty() ? "" : p.sizeName(0, ar));
+                return true;
+            }
+        });
         return card;
     }
 }
