@@ -88,7 +88,7 @@ $("parse").addEventListener("click",function(){
  if((m=txt.match(/(?:الهاتف|Phone)\s*:\s*([+\d][\d\s\-]{6,})/i)))$("cphone").value=m[1].trim();
  if((m=txt.match(/(?:الإيميل|Email)\s*:\s*([^\s\n]+@[^\s\n]+)/i)))$("cmail").value=m[1].trim();
  txt.split(/\n/).forEach(function(line){
-  var mm=line.match(/^\s*\d+\)\s*(.+?)\s*×\s*(\d+)/);
+  var mm=line.match(/^\s*\d+\)\s*(.+?)\s*(?:×|—|–|-)\s*(\d+)/);
   if(!mm)return;
   var p=findProd(mm[1]);
   if(p){addRow(p.id,parseInt(mm[2],10));found++}else missed.push(mm[1].slice(0,40));
