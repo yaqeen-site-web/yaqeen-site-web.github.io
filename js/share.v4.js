@@ -52,10 +52,23 @@
       b.setAttribute("aria-label", lng() === "en" ? "Share this item on WhatsApp" : "شارك الصنف على واتساب");
       b.innerHTML = WA_SVG;
       tools.appendChild(b);
+      var acts = c.querySelector(".acts");
+      if (acts && !acts.querySelector(".pdp")) {
+        var link = document.createElement("a");
+        link.className = "pdp";
+        link.href = "product.html?id=" + id;
+        link.textContent = lng() === "en" ? "Details" : "التفاصيل";
+        acts.appendChild(link);
+      }
       c.setAttribute("data-shared", "1");
     }
   }
   document.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest("#grid .p") : null;
+    if (card && !(e.target.closest("button,a,input,select,textarea"))) {
+      var wid = card.querySelector("[data-wish]");
+      if (wid) { location.href = "product.html?id=" + wid.getAttribute("data-wish"); return; }
+    }
     var b = e.target && e.target.closest ? e.target.closest("[data-share]") : null;
     if (!b) return;
     e.preventDefault();
